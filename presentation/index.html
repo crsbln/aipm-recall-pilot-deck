@@ -1,0 +1,500 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;600;700&display=swap">
+<title>Recall Pilot</title>
+<style>
+/* The look of the Recall Pilot dashboard: practice greens, Work Sans, soft-light gradient, floating white cards. */
+:root{
+  --deep-teal:#114243; --pine:#114039; --green:#2c695b; --mint:#69c0ac; --mint-2:#8fe6cf;
+  --grad: radial-gradient(115% 150% at 100% 0%, #2c695b 0%, #2c695b00 58%), radial-gradient(80% 130% at 0% 100%, #114243 0%, #11424300 62%), #114039;
+  --hero: radial-gradient(60% 120% at 88% -10%, rgba(132,242,217,.20), transparent 60%), var(--grad);
+  --grad-btn: linear-gradient(120deg,#114039,#2c695b);
+  --ink:#0f1f1c; --ink-2:#33433f; --muted:#56645f; --foot:#66736f; --line:#e4eae8; --wash:#f5f8f7; --page:#f1f5f3;
+  --ready-ink:#1e5b4d; --ready-bg:#e4f1ec; --check-ink:#874805; --check-bg:#fff4e1; --check-line:#efcf98; --check-dot:#d98a16;
+  --lock-ink:#5b6764; --lock-bg:#eff2f1; --rem-ink:#0d4a3c; --rem-bg:#dcf3eb; --fail-ink:#ab2346; --fail-bg:#fdecf0;
+  --shadow:0 0 0 1px rgba(17,64,57,.07),0 2px 4px rgba(17,64,57,.04),0 18px 40px -22px rgba(17,64,57,.28);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#071c1b;overflow:hidden;font-family:"Work Sans",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+#viewport{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+#stage{width:1280px;height:720px;flex:0 0 auto;position:relative;transform-origin:center center;background:var(--page);border-radius:6px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.45);user-select:none;-webkit-user-select:none}
+
+/* slides: one scene each, built up in steps ("beats") */
+.slide{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .45s ease,visibility 0s .45s}
+.slide.active{opacity:1;visibility:visible;transition:opacity .45s ease}
+.slide > *{position:absolute}
+.slide.snap,.slide.snap *{transition:none!important}
+[data-b]{opacity:0;transform:translateY(14px);transition:opacity .5s ease,transform .6s cubic-bezier(.2,.7,.2,1);pointer-events:none}
+[data-b].on{opacity:1;transform:none;pointer-events:auto;transition-delay:var(--d,0s)}
+.slide.active .in{animation:in .6s cubic-bezier(.2,.7,.2,1) both;animation-delay:var(--d,0s)}
+@keyframes in{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes pop{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:none}}
+.hot{cursor:pointer}
+.dark{background:var(--hero)} .light{background:var(--page)}
+
+/* the green band at the top of every content slide, as on the dashboard */
+.hero{left:0;top:0;width:1280px;height:126px;background:var(--hero)}
+.hero.tall{height:192px}
+.hd{left:85px;top:40px;font-size:40px;line-height:1.15;letter-spacing:-.025em;font-weight:600;color:#fff;white-space:nowrap}
+.lead{left:85px;top:100px;width:1110px;font-size:22px;line-height:1.35;color:rgba(255,255,255,.84)}
+.brand{left:85px;bottom:38px;font-size:16px;color:var(--foot)}
+.num{right:85px;bottom:36px;font-size:16px;color:var(--foot);font-variant-numeric:tabular-nums;display:flex;align-items:center;gap:10px}
+.dark .num{color:rgba(255,255,255,.62)}
+.ticks{display:flex;gap:4px}
+.ticks i{width:7px;height:7px;border-radius:50%;background:#cbd6d2}
+.ticks i.on{background:var(--green)}
+.dark .ticks i{background:rgba(255,255,255,.3)}
+.dark .ticks i.on{background:#fff}
+.pill{display:inline-flex;align-items:center;height:31px;padding:0 14px;border-radius:999px;font-size:16px;font-weight:600;white-space:nowrap}
+.pill.am{background:var(--check-bg);color:var(--check-ink)} .pill.bl{background:var(--ready-bg);color:var(--ready-ink)}
+.pill.gy{background:var(--lock-bg);color:var(--lock-ink)} .pill.rd{background:var(--fail-bg);color:var(--fail-ink)} .pill.gn{background:var(--rem-bg);color:var(--rem-ink)}
+.cardbox{background:#fff;border-radius:20px;box-shadow:var(--shadow)}
+.lbl{font-size:16px;font-weight:600;color:var(--green)}
+
+/* ---------- 1 · cover ---------- */
+.c-tag{left:85px;top:222px;height:36px;padding:0 15px;border-radius:999px;background:rgba(255,201,120,.16);border:1px solid rgba(255,201,120,.55);color:#ffe0ae;font-size:16px;font-weight:500;display:flex;align-items:center}
+.c-h1{left:85px;top:268px;font-size:88px;line-height:1.08;font-weight:600;letter-spacing:-.035em;color:#fff}
+.c-sub{left:85px;top:384px;width:600px;font-size:24px;line-height:1.35;color:rgba(255,255,255,.84)}
+.c-who{left:85px;top:440px;font-size:18px;font-weight:500;color:var(--mint-2)}
+.wl{left:747px;top:173px;width:427px;height:373px;border-radius:20px;background:#fff;overflow:hidden;box-shadow:0 0 0 1px rgba(17,64,57,.07),0 34px 70px -24px rgba(0,0,0,.6)}
+.wl-top{height:52px;background:var(--wash);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 21px}
+.wl-top i{display:block;height:12px;width:147px;border-radius:6px;background:var(--ink-2)}
+.wl-top b{display:block;height:18px;width:80px;border-radius:9px;background:var(--grad-btn)}
+.wl-rows{padding:15px 16px 0;display:grid;gap:11px}
+.wr{height:48px;border-radius:12px;background:var(--wash);display:flex;align-items:center;gap:14px;padding:0 16px 0 14px}
+.wr.warn{background:var(--check-bg);box-shadow:inset 0 0 0 1px var(--check-line)}
+.wr .dot{width:24px;height:24px;border-radius:7px;background:var(--green);flex:none;display:grid;place-items:center;color:#fff;font-size:15px;font-weight:700}
+.wr .dot svg{width:13px;height:13px;fill:none;stroke:#fff;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
+.wr.warn .dot{background:var(--check-dot);border-radius:50%}
+.wr.lock .dot{background:transparent;border:2px solid #c3cdca}
+.wr .tx{flex:1;display:grid;gap:6px}
+.wr .tx i{display:block;height:9px;border-radius:5px;background:var(--ink-2)}
+.wr .tx i + i{height:6px;background:#aab6b2}
+.wr.warn .tx i{background:var(--check-ink)} .wr.warn .tx i + i{background:#d9b98a}
+.wr.lock .tx i{background:#c3cdca} .wr.lock .tx i + i{background:#dde4e1}
+.wr .st{width:70px;height:18px;border-radius:9px;background:var(--mint);flex:none}
+.wr.warn .st{background:#e9a93a} .wr.lock .st{background:#dde4e1}
+.s0.active .wr .dot,.s0.active .wr .st{animation:pop .45s cubic-bezier(.3,1.5,.5,1) both;animation-delay:calc(var(--i)*380ms + 900ms)}
+.s0.active .wr .st{animation-delay:calc(var(--i)*380ms + 1100ms)}
+
+/* ---------- 2 · terms ---------- */
+.terms{left:85px;top:152px;width:1110px;display:grid;grid-template-columns:1fr 1fr;column-gap:44px;padding:4px 28px}
+.term{height:69px;border-top:1px solid var(--line);display:grid;grid-template-columns:150px 1fr;align-items:center;transition:opacity .5s}
+.term:nth-child(-n+2){border-top:0}
+.term b{font-size:24px;font-weight:600;letter-spacing:-.01em;color:var(--green);white-space:nowrap}
+.term strong{display:block;font-size:19px;font-weight:600;line-height:1.3}
+.term span{display:block;font-size:16px;color:var(--muted);line-height:1.3}
+.s1.b1 .term:not(.key){opacity:.28}
+
+/* ---------- 3 · problem ---------- */
+.p-card{top:218px;width:356px;height:222px;padding:24px}
+.p-card h3{font-size:24px;font-weight:600;letter-spacing:-.015em}
+.p-card p{font-size:17.5px;line-height:1.4;color:var(--muted);margin-top:10px;height:88px}
+.p-num{top:460px;width:356px;height:120px;border-radius:20px;background:var(--check-bg);box-shadow:inset 0 0 0 1px var(--check-line);padding:12px 24px}
+.p-num b{display:block;font-size:52px;line-height:1;font-weight:600;letter-spacing:-.03em;color:var(--check-ink)}
+.p-num span{display:block;font-size:16px;color:#6b4a1c;margin-top:6px}
+.x1{left:85px} .x2{left:461px} .x3{left:839px}
+
+/* ---------- 4 · persona ---------- */
+.per{left:85px;top:152px;width:617px;height:392px;padding:24px 26px}
+.per-top{display:flex;align-items:center;gap:16px;margin-bottom:14px}
+.per-ic{width:58px;height:58px;border-radius:50%;background:var(--ready-bg);display:grid;place-items:center;flex:none}
+.per-ic svg{width:34px;height:34px;fill:var(--green)}
+.per-top h3{font-size:24px;font-weight:600;letter-spacing:-.015em}
+.per-top p{font-size:16px;color:var(--muted);margin-top:3px}
+.per .lbl{margin-top:13px}
+.per .tx{font-size:18.5px;line-height:1.4;color:var(--ink-2);margin-top:4px}
+.who-h{left:731px;top:152px;font-size:24px;font-weight:600;letter-spacing:-.015em}
+.who{left:731px;width:464px;height:62px;display:flex;align-items:center;justify-content:space-between;padding:0 12px 0 18px;font-size:17px;border-radius:16px;white-space:nowrap}
+.who .pill{height:29px;padding:0 11px;font-size:15px}
+.who.w1{top:196px} .who.w2{top:270px} .who.w3{top:344px} .who.w4{top:418px}
+.who.w2.on{box-shadow:0 0 0 2px var(--green),0 18px 40px -22px rgba(17,64,57,.4)}
+.who-f{left:731px;top:500px;width:464px;font-size:16px;color:var(--muted)}
+
+/* ---------- 5 · hypothesis ---------- */
+.h-lbl{left:85px;font-size:17px;font-weight:600;color:var(--mint-2)}
+.h-big{left:85px;top:212px;width:1110px;font-size:44px;line-height:1.2;font-weight:600;letter-spacing:-.025em;color:#fff}
+.h-chips{left:85px;top:504px;width:1110px;display:flex;gap:11px;flex-wrap:wrap}
+.h-chips span{height:40px;padding:0 17px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.24);color:#fff;font-size:17px;font-weight:500;display:inline-flex;align-items:center;white-space:nowrap;opacity:0;transform:translateY(10px)}
+.s4.b1 .h-chips span{animation:in .5s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:calc(var(--i)*160ms + 150ms)}
+
+/* ---------- 6 · solution ---------- */
+.track{left:85px;top:222px;width:1110px;height:6px;border-radius:3px;background:#dde5e2}
+.track i{display:block;height:100%;width:0;border-radius:3px;background:linear-gradient(90deg,#114039,#2c695b 60%,#69c0ac);transition:width .7s cubic-bezier(.3,.7,.2,1)}
+.s5.b1 .track i{width:19%} .s5.b2 .track i{width:39.2%} .s5.b3 .track i{width:59.4%} .s5.b4 .track i{width:79.7%} .s5.b5 .track i{width:100%}
+.step{top:244px;width:211px;height:216px;padding:20px 18px}
+.step .n{width:44px;height:44px;border-radius:50%;background:var(--ready-bg);color:var(--pine);font-size:24px;font-weight:600;display:grid;place-items:center}
+.step h3{font-size:21px;font-weight:600;letter-spacing:-.01em;margin-top:13px}
+.step p{font-size:16px;line-height:1.38;color:var(--muted);margin-top:6px}
+.step.e1{left:85px} .step.e2{left:309.7px} .step.e3{left:534.4px} .step.e4{left:759.1px} .step.e5{left:984px}
+.guards{left:85px;top:484px;display:flex;gap:11px}
+.guards .pill{height:36px;opacity:0;transform:translateY(10px)}
+.s5.b6 .guards .pill{animation:in .5s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:calc(var(--i)*180ms + 100ms)}
+
+/* ---------- 7 · demo ---------- */
+.mock{left:85px;top:152px;width:667px;height:408px;overflow:hidden}
+.mk-ban{height:32px;background:var(--check-bg);color:var(--check-ink);font-size:15px;font-weight:500;display:flex;align-items:center;padding:0 16px}
+.mk-hd{display:flex;align-items:center;justify-content:space-between;padding:11px 16px 0}
+.mk-hd b{font-size:20px;font-weight:600;letter-spacing:-.015em}
+.mk-hd span{height:28px;padding:0 13px;border-radius:999px;background:var(--grad-btn);color:#fff;font-size:15px;font-weight:600;display:inline-flex;align-items:center}
+.mk-ch{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;padding:9px 16px 10px}
+.mk-ch span{height:32px;border-radius:10px;background:var(--wash);box-shadow:inset 0 0 0 1px var(--line);display:flex;align-items:center;padding:0 11px;font-size:15px;gap:6px;white-space:nowrap}
+.mk-ch b{font-size:18px;font-weight:600;color:var(--pine)}
+.mr{height:45.3px;border-top:1px solid var(--line);display:grid;grid-template-columns:20px 160px 92px 1fr auto;align-items:center;column-gap:11px;padding:0 16px;font-size:16px;transition:background .4s}
+.mr .cb{width:20px;height:20px;border-radius:6px;border:2px solid #b9c6c2;background:#fff;display:grid;place-items:center;transition:background .25s,border-color .25s}
+.mr .cb svg{width:12px;height:12px;fill:none;stroke:#fff;stroke-width:3.6;stroke-linecap:round;stroke-linejoin:round;opacity:0;transform:scale(.3);transition:opacity .2s,transform .3s cubic-bezier(.3,1.6,.5,1)}
+.mr.tick{background:linear-gradient(90deg,#f3faf7,#fff 46%)}
+.mr.tick .cb{background:var(--green);border-color:var(--green)} .mr.tick .cb svg{opacity:1;transform:none}
+.mr .nm{font-weight:600}
+.mr .ty{color:var(--ink-2)}
+.mr .fl{color:var(--check-ink);font-weight:500;opacity:0;transition:opacity .4s;white-space:nowrap}
+.mr.flag{background:linear-gradient(90deg,#fff3dd,#fffaf1 60%)} .mr.flag .fl{opacity:1}
+.mr .stt{display:flex;justify-content:flex-end}
+.mr .stt .pill{height:26px;padding:0 10px;font-size:15px;opacity:0;transform:scale(.6);transition:opacity .3s,transform .35s cubic-bezier(.3,1.5,.5,1)}
+.mr.done .stt .pill,.mr.lock .stt .pill{opacity:1;transform:none}
+.mr.lock .nm,.mr.lock .ty{color:#8a9692}
+.mv-h{left:784px;top:152px;font-size:24px;font-weight:600;letter-spacing:-.015em}
+.moves{left:784px;top:198px;width:411px;list-style:none;display:grid;gap:10px;counter-reset:m}
+.moves li{counter-increment:m;display:flex;align-items:center;gap:12px;font-size:18px;opacity:0;transform:translateX(14px)}
+.moves li::before{content:counter(m);width:30px;height:30px;border-radius:50%;background:#fff;color:var(--pine);font-size:16px;font-weight:600;display:grid;place-items:center;flex:none;box-shadow:var(--shadow)}
+.s6.b1 .moves li{animation:slide .5s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:calc(var(--i)*170ms + 100ms)}
+@keyframes slide{to{opacity:1;transform:none}}
+.open{left:784px;top:446px;height:56px;padding:0 26px;border-radius:14px;background:var(--grad-btn);color:#fff;font-size:18px;font-weight:600;display:inline-flex;align-items:center;gap:10px;text-decoration:none;box-shadow:0 12px 26px -12px rgba(17,64,57,.6)}
+.open:hover{filter:brightness(1.12)}
+.open svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.mv-f{left:784px;top:516px;width:411px;font-size:16px;line-height:1.4;color:var(--muted)}
+
+/* ---------- 8 · next ---------- */
+.chk{top:152px;width:356px;height:208px;padding:20px 24px}
+.chk h3{font-size:24px;line-height:1.25;font-weight:600;letter-spacing:-.015em;margin-top:9px;height:62px}
+.chk p{font-size:18px;line-height:1.38;color:var(--muted);margin-top:8px}
+.then{left:85px;top:380px}
+.pass{top:412px;width:356px;height:124px;border-radius:20px;background:var(--ready-bg);padding:16px 24px;opacity:0;transform:translateY(12px)}
+.pass h3{font-size:24px;font-weight:600;letter-spacing:-.015em;color:var(--pine)}
+.pass p{font-size:18px;line-height:1.38;color:var(--ink-2);margin-top:7px}
+.s7.b4 .pass{animation:in .5s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:calc(var(--i)*200ms + 200ms)}
+.limit{left:85px;top:560px;font-size:21px}
+.limit b{color:var(--check-ink);font-weight:600}
+
+/* ---------- 4-slide version ---------- */
+.pb{left:85px;top:152px;width:617px;height:328px;padding:28px 30px}
+.pb .per-ic{width:72px;height:72px} .pb .per-ic svg{width:42px;height:42px}
+.pb .per-top h3{font-size:28px} .pb .per-top p{font-size:18px}
+.busy{display:flex;gap:12px;margin-top:26px}
+.busy .pill{height:46px;padding:0 20px;font-size:19px}
+.slip{margin-top:18px;height:76px;border-radius:18px;border:2px dashed var(--check-line);background:var(--check-bg);display:flex;align-items:center;justify-content:space-between;padding:0 18px 0 24px;font-size:26px;font-weight:600;color:var(--check-ink)}
+.slip .pill{background:#fff;height:38px;font-size:17px}
+.sp .p-num{top:506px;height:96px;display:flex;align-items:center;gap:18px;padding:0 26px}
+.sp .p-num b{font-size:56px} .sp .p-num span{margin:0;font-size:20px;font-weight:500}
+.s5 .step{height:196px;padding:24px 20px}
+.s5 .step .n{width:58px;height:58px;font-size:29px}
+.s5 .step h3{font-size:25px;margin-top:20px}
+.s5 .step p{font-size:17px}
+.s5 .guards{top:476px}
+.s6 .open{top:152px}
+.s6 .mv-h{top:240px}
+.nx{left:784px;width:411px;height:60px;display:flex;align-items:center;gap:14px;padding:0 18px 0 12px;font-size:17px;font-weight:500;border-radius:16px;white-space:nowrap}
+.nx.n1{top:286px} .nx.n2{top:356px} .nx.n3{top:426px}
+.s6 .limit{left:784px;top:506px;width:411px;font-size:17px;line-height:1.4}
+
+/* ---------- chrome ---------- */
+#bar{position:fixed;left:50%;transform:translateX(-50%);bottom:8px;display:flex;align-items:center;gap:8px;z-index:5;padding:7px 12px;border-radius:999px;background:rgba(7,28,27,.78);opacity:.35;transition:opacity .25s}
+#bar:hover,#tools:hover{opacity:1}
+#bar .dot{width:10px;height:10px;border-radius:50%;background:#55726c;cursor:pointer;position:relative}
+#bar .dot.on{background:#fff}
+#bar .barfs{position:relative;width:24px;height:24px;margin:-7px -6px -7px 4px;padding:0;border:0;border-radius:50%;background:transparent;color:#fff;cursor:pointer;display:grid;place-items:center}
+#bar .barfs:hover{background:rgba(255,255,255,.18)}
+#bar .barfs svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+#bar .dot:hover::after,#bar .barfs:hover::after{content:attr(data-tip);position:absolute;bottom:18px;left:50%;transform:translateX(-50%);white-space:nowrap;background:#fff;color:var(--ink);font-size:13px;padding:5px 9px;border-radius:6px;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+#tools{position:fixed;top:12px;right:14px;display:flex;gap:8px;z-index:5;opacity:.35;transition:opacity .25s}
+#tools button{background:#17423d;color:#fff;border:0;border-radius:8px;padding:7px 11px;font:inherit;font-size:14px;cursor:pointer}
+#menu{position:fixed;top:52px;right:14px;background:#fff;border-radius:12px;padding:8px;display:none;z-index:6;box-shadow:0 10px 30px rgba(0,0,0,.3);max-height:80vh;overflow:auto}
+#menu a{display:block;padding:7px 12px;color:var(--ink);text-decoration:none;font-size:15px;border-radius:6px}
+#menu a:hover{background:var(--wash)}
+#menu p{font-size:12px;color:var(--muted);padding:8px 12px 4px;border-top:1px solid var(--line);margin-top:6px;line-height:1.5}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01s!important;animation-delay:0s!important;transition-duration:.01s!important;transition-delay:0s!important}
+}
+</style>
+</head>
+<body>
+<div id="viewport"><div id="stage">
+
+<!-- 1 · cover -->
+<section class="slide s0 dark" data-title="Recall Pilot">
+  <div class="c-tag in">Discovery stage · hypotheses and fictional data</div>
+  <h1 class="c-h1 in" style="--d:.08s">Recall Pilot</h1>
+  <p class="c-sub in" style="--d:.16s">A weekly recall list for one GP practice</p>
+  <p class="c-who in" style="--d:.24s">Chris · Salah · Kashif · AIPM capstone, Neue Fische · December 2026</p>
+  <div class="wl in" style="--d:.3s" role="img" aria-label="Illustration: a weekly worklist. Most patients are ticked and reminded, one is flagged for a check, one is locked.">
+    <div class="wl-top"><i></i><b></b></div>
+    <div class="wl-rows">
+      <div class="wr" style="--i:0"><span class="dot"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span><span class="tx"><i style="width:133px"></i><i style="width:87px"></i></span><span class="st"></span></div>
+      <div class="wr" style="--i:1"><span class="dot"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span><span class="tx"><i style="width:113px"></i><i style="width:67px"></i></span><span class="st"></span></div>
+      <div class="wr warn" style="--i:2"><span class="dot">!</span><span class="tx"><i style="width:147px"></i><i style="width:100px"></i></span><span class="st"></span></div>
+      <div class="wr" style="--i:3"><span class="dot"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span><span class="tx"><i style="width:127px"></i><i style="width:80px"></i></span><span class="st"></span></div>
+      <div class="wr lock" style="--i:4"><span class="dot"></span><span class="tx"><i style="width:107px"></i><i style="width:60px"></i></span><span class="st"></span></div>
+    </div>
+  </div>
+  <span class="num"></span>
+</section>
+
+<!-- 2 · problem -->
+<section class="slide sp light" data-title="Problem" data-beats="2">
+  <div class="hero"></div>
+  <h2 class="hd">Problem: due patients may never get reminded</h2>
+  <div class="pb cardbox in">
+    <div class="per-top">
+      <span class="per-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7z"/></svg></span>
+      <div><h3>The recall MFA</h3><p>Reception and admin</p></div>
+    </div>
+    <div class="busy"><span class="pill gy">Phone</span><span class="pill gy">Check-in</span><span class="pill gy">Prescriptions</span></div>
+    <div class="slip"><span>Recall</span><span class="pill am">No fixed time</span></div>
+  </div>
+  <h3 class="who-h" data-b="1">Who the reminders reach</h3>
+  <div class="who w1 cardbox" data-b="1" style="--d:.1s"><span>Frequent visitors</span><span class="pill gy">Not needed</span></div>
+  <div class="who w2 cardbox" data-b="1" style="--d:.25s"><span>Rare visitors with consent</span><span class="pill bl">Main target</span></div>
+  <div class="who w3 cardbox" data-b="1" style="--d:.4s"><span>New patients</span><span class="pill am">Maybe falsely due</span></div>
+  <div class="who w4 cardbox" data-b="1" style="--d:.55s"><span>No consent</span><span class="pill rd">Never contacted</span></div>
+  <div class="p-num x1" data-b="2"><b>1</b><span>statement so far</span></div>
+  <div class="p-num x2" data-b="2" style="--d:.2s"><b>0</b><span>observations</span></div>
+  <div class="p-num x3" data-b="2" style="--d:.4s"><b>0</b><span>counts of overdue patients</span></div>
+  <span class="brand">Recall Pilot · AIPM capstone</span><span class="num"></span>
+</section>
+
+<!-- 3 · solution -->
+<section class="slide s5 light" data-title="Solution" data-beats="6">
+  <div class="hero tall"></div>
+  <h2 class="hd">Solution: a weekly list to review and send</h2>
+  <p class="lead">From “search and remember” to “review and send”: about 15 minutes a week.</p>
+  <div class="track"><i></i></div>
+  <div class="step cardbox e1" data-b="1"><span class="n">1</span><h3>Weekly list</h3><p>Who is due, and why</p></div>
+  <div class="step cardbox e2" data-b="2"><span class="n">2</span><h3>Check</h3><p>Rules flag the traps</p></div>
+  <div class="step cardbox e3" data-b="3"><span class="n">3</span><h3>Review</h3><p>The MFA decides</p></div>
+  <div class="step cardbox e4" data-b="4"><span class="n">4</span><h3>Send</h3><p>Consent only</p></div>
+  <div class="step cardbox e5" data-b="5"><span class="n">5</span><h3>Status</h3><p>Back after 8 weeks</p></div>
+  <div class="guards">
+    <span class="pill bl" style="--i:0">No AI: fixed rules are enough</span><span class="pill bl" style="--i:1">MFA approves every send</span><span class="pill bl" style="--i:2">No consent, no contact</span><span class="pill bl" style="--i:3">Fictional data only</span>
+  </div>
+  <span class="brand">Recall Pilot · AIPM capstone</span><span class="num"></span>
+</section>
+
+<!-- 4 · demo and next -->
+<section class="slide s6 light" data-title="Demo and next" data-beats="2">
+  <div class="hero"></div>
+  <h2 class="hd">Prototype demo, then three cheap checks</h2>
+  <div class="mock cardbox in" id="demo" role="img" aria-label="Prototype screen mock-up: a recall worklist for week 50. Three patients are sent a reminder, two flagged patients are removed, one has no consent.">
+    <div class="mk-ban">Prototype · fictional patients · sending simulated</div>
+    <div class="mk-hd"><b>Recall worklist · Week 50</b><span>Improved rules</span></div>
+    <div class="mk-ch"><span><b>20</b> due</span><span><b>12</b> ready</span><span><b>5</b> need a check</span><span><b>3</b> no consent</span></div>
+    <div class="mr" data-k="send"><span class="cb"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span><span class="nm">Anna Lechner</span><span class="ty">Check-up</span><span class="fl"></span><span class="stt"><span class="pill gn">Sent</span></span></div>
+    <div class="mr" data-k="flag"><span class="cb"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span><span class="nm">Josef Hueber</span><span class="ty">Check-up</span><span class="fl">Possible duplicate</span><span class="stt"><span class="pill gy">Removed</span></span></div>
+    <div class="mr" data-k="send"><span class="cb"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span><span class="nm">Monika Seidl</span><span class="ty">DMP</span><span class="fl"></span><span class="stt"><span class="pill gn">Sent</span></span></div>
+    <div class="mr lock" data-k="lock"><span class="cb"></span><span class="nm">Petra Bauer</span><span class="ty">Check-up</span><span class="fl"></span><span class="stt"><span class="pill rd">No consent</span></span></div>
+    <div class="mr" data-k="flag"><span class="cb"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span><span class="nm">Franz Moser</span><span class="ty">DMP</span><span class="fl">Already booked</span><span class="stt"><span class="pill gy">Removed</span></span></div>
+    <div class="mr" data-k="send"><span class="cb"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span><span class="nm">Rosa Pichler</span><span class="ty">Check-up</span><span class="fl"></span><span class="stt"><span class="pill gn">Sent</span></span></div>
+  </div>
+  <a class="open hot in" style="--d:.2s" href="https://claude.ai/artifact/APBeMRbG5pfg7UygrbzV4z" target="_blank" rel="noopener">Open the live prototype <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+  <h3 class="mv-h" data-b="1">Next: three cheap checks</h3>
+  <div class="nx n1 cardbox" data-b="1" style="--d:.1s"><b class="pill bl">T1</b>Does T2med already do this?</div>
+  <div class="nx n2 cardbox" data-b="1" style="--d:.25s"><b class="pill bl">T2</b>How does recall work today?</div>
+  <div class="nx n3 cardbox" data-b="1" style="--d:.4s"><b class="pill bl">T3</b>Overdue, reachable, bookable?</div>
+  <p class="limit" data-b="2"><b>Not proven by any prototype:</b> whether reminded patients actually book.</p>
+  <span class="brand">Recall Pilot · AIPM capstone</span><span class="num"></span>
+</section>
+
+</div></div>
+
+<div id="tools"><button id="notesBtn" title="Speaker notes in a second window (N)">Notes</button><button id="menuBtn" title="Slides (M)">☰</button><button id="fsBtn" title="Fullscreen (F)">⛶</button></div>
+<div id="menu"></div>
+<div id="bar"></div>
+
+<script>
+{
+/* Speaker notes, word for word from the PowerPoint. One entry per step; a step without its own note keeps the one before it. */
+const NOTES = [
+  { 0: "Recall Pilot helps one practice, Praxis Dr. Balan, make sure patients due for their Gesundheits-Check-up or DMP follow-up get reminded. The picture shows the idea in one glance: a weekly worklist where most patients are ticked and reminded, one is flagged for a check, and one is locked because there is no consent. Everything we show is at discovery stage: hypotheses and fictional data, not findings. Three words you will hear: MFA is the user, the medical assistant. DMP is the chronic-care programme whose follow-ups we track. T2med is the practice software where the data lives today." },
+  { 0: "At Praxis Dr. Balan, nobody has fixed time to find patients due for a check-up or DMP follow-up and contact them. One user: the MFA who does this once a week. Recall competes with phone, check-in and prescriptions. Her job to be done, in our wording: when patients are due and haven’t come in, I want to remind the right ones quickly, and contact nobody by mistake. She would adopt it if it is faster than today, the list can be trusted, and it causes no extra calls.",
+    1: "The four patient groups. The list only clearly helps rare visitors who gave consent. Frequent visitors are already caught at the counter, new patients may be falsely due, and patients without consent can never be contacted.",
+    2: "The honest numbers: one statement, from the project owner, zero observations, zero counts. This is the problem as we believe it, not as we have observed it. The cause is also an assumption: it could be missing time, but also no owner for the task, missing consent or no free slots. Discovery questions Q0 to Q5 decide which." },
+  { 0: "Our bet in one sentence: if an MFA gets a weekly list of due patients, reviews it and sends a neutral reminder in a few clicks, more due patients will book, with less effort than today. Both parts are unproven. Five steps, one click each.",
+    1: "Step 1, weekly list: fixed rules find who is due, and explain why.",
+    2: "Step 2 is our data feature: the baseline rule only finds who is due; the improved rule adds review checks for duplicates, existing bookings, moves and invalid numbers. That is the capstone’s baseline versus improved version, and both run on the same fictional test set.",
+    3: "Step 3, review: the MFA decides: tick, or remove with a reason.",
+    4: "Step 4, send: one neutral German message, consent only. Simulated.",
+    5: "Step 5, status: reminded patients return after 8 weeks without a visit.",
+    6: "Deliberately small: no AI, because who is due follows fixed rules. No booking, no phone, no T2med integration. The alternative we must beat is T2med plus a fixed weekly routine. We reconsider if few patients are overdue, T2med already does it, few are reachable, there are no free slots, or MFAs see it as extra work." },
+  { 0: "The animation on the left loops through one week: rows are ticked, the checks flag a duplicate and an already-booked patient, the batch is sent and statuses appear. Then switch to the live prototype. 1) Select all ready: flagged and no-consent patients are left out. 2) Open “Why due?” on a row: every patient is explained by a rule. 3) Resolve the checks: remove Josef Hueber as a duplicate, Franz Moser as already booked, Thomas Wimmer as moving away; mark Michael Hofer’s number as corrected. 4) Compare message wording A and B, with the phone preview and SMS length. 5) Send: watch the statuses come in, and record one booking. 6) Switch the rules to baseline and select all again: the traps are now selected and the invalid number fails at sending. That difference is our data feature.",
+    1: "Our recommendation is research first. The checks are ordered by cost, and each one can stop us more cheaply than the prototype can confirm the idea. T1, at most one day: if T2med already does it, we recommend a routine, not a product, and that is a valid result. T2: observe 2 to 3 MFAs and time the current process. T3: totals counted inside the practice only. Then the prototype test with 3 MFAs passes if 2 of 3 beat today’s time, no trap is sent, and 2 of 3 name a concrete weekly slot.",
+    2: "Close with the limitation: the value claim, more bookings, can only be tested in a real pilot run by the practice itself." }
+];
+const noteAt = (i, b) => { const n = NOTES[i] || {}; for (let k = b; k >= 0; k--) if (n[k]) return n[k]; return ""; };
+const noteNext = (i, b) => {
+  const n = NOTES[i] || {}, here = noteAt(i, b);
+  for (let k = b + 1; k <= maxB(i); k++) if (n[k] && n[k] !== here) return n[k];
+  return (NOTES[i + 1] || {})[0] || "";
+};
+
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const stage = $("#stage");
+const slides = $$(".slide");
+let cur = 0, beat = 0;
+const maxB = i => +(slides[i].dataset.beats || 0);
+const hooks = {};
+const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+function fit(){
+  const s = Math.min(window.innerWidth / 1280, window.innerHeight / 720) * 0.98;
+  stage.style.transform = `scale(${s})`;
+}
+window.addEventListener("resize", fit); fit();
+
+/* ---------- slide 7: the worklist mock-up plays one week, then starts over ---------- */
+const DEMO = 3;
+const rows = $$("#demo .mr");
+let timers = [];
+const stopDemo = () => { timers.forEach(clearTimeout); timers = []; };
+const resetDemo = () => rows.forEach(r => r.classList.remove("tick", "flag", "done"));
+const endDemo = () => rows.forEach(r => {
+  const k = r.dataset.k;
+  r.classList.toggle("tick", k === "send"); r.classList.toggle("flag", k === "flag"); r.classList.toggle("done", k !== "lock");
+});
+function playDemo(){
+  stopDemo(); resetDemo();
+  const at = (ms, fn) => timers.push(setTimeout(fn, ms));
+  const send = rows.filter(r => r.dataset.k === "send"), flag = rows.filter(r => r.dataset.k === "flag");
+  [...send, ...flag].sort((a, b) => rows.indexOf(a) - rows.indexOf(b)).forEach((r, j) => at(700 + j * 280, () => r.classList.add("tick")));   /* rows are ticked */
+  flag.forEach((r, j) => at(2700 + j * 500, () => r.classList.add("flag")));                                                                  /* the checks flag two */
+  flag.forEach((r, j) => at(4300 + j * 500, () => { r.classList.remove("tick"); r.classList.add("done"); }));                               /* removed with a reason */
+  send.forEach((r, j) => at(6000 + j * 420, () => r.classList.add("done")));                                                                 /* the batch is sent */
+  at(11500, playDemo);
+}
+hooks[DEMO] = (b, prev, entering) => { if (!entering) return; if (calm) endDemo(); else playDemo(); };
+endDemo();
+
+/* ---------- engine ---------- */
+function render(prev, entering){
+  const s = slides[cur];
+  if (cur !== DEMO) stopDemo();
+  if (entering) s.classList.add("snap");
+  for (let k = 1; k <= maxB(cur); k++) s.classList.toggle("b" + k, beat >= k);
+  s.dataset.beat = beat;
+  $$("[data-b]", s).forEach(e => e.classList.toggle("on", beat >= +e.dataset.b));
+  if (entering) { s.offsetHeight; s.classList.remove("snap"); }
+  slides.forEach((x, k) => {
+    x.classList.toggle("active", k === cur);
+    const n = $(".num", x); if (!n) return;
+    const ticks = k === cur && maxB(k) ? `<span class="ticks">${Array.from({length: maxB(k)}, (_, j) => `<i class="${j < beat ? "on" : ""}"></i>`).join("")}</span>` : "";
+    n.innerHTML = `${ticks}<span>${k + 1} / ${slides.length}</span>`;
+  });
+  $$("#bar .dot").forEach((d, k) => d.classList.toggle("on", k === cur));
+  history.replaceState(null, "", "#" + (cur + 1) + (beat ? "." + beat : ""));
+  if (hooks[cur]) hooks[cur](beat, prev, entering);
+  pushNotes();
+}
+function go(i, b){
+  const ni = Math.max(0, Math.min(slides.length - 1, i));
+  const entering = ni !== cur || go.first; go.first = false;
+  const prev = entering ? -1 : beat;
+  cur = ni; beat = Math.max(0, Math.min(maxB(cur), b || 0));
+  render(prev, entering);
+}
+go.first = true;
+function next(){ startClock(); if (beat < maxB(cur)) go(cur, beat + 1); else if (cur < slides.length - 1) go(cur + 1, 0); }
+function prev(){ if (beat > 0) go(cur, beat - 1); else if (cur > 0) go(cur - 1, maxB(cur - 1)); }
+
+/* ---------- speaker notes in a second window ---------- */
+let nw = null, t0 = 0;
+function startClock(){ if (!t0) t0 = Date.now(); }
+function pushNotes(){
+  if (!nw || nw.closed) return;
+  const d = nw.document, nx = noteNext(cur, beat);
+  d.getElementById("h").textContent = `${cur + 1} / ${slides.length} · ${slides[cur].dataset.title} · step ${beat} of ${maxB(cur)}`;
+  d.getElementById("now").textContent = noteAt(cur, beat);
+  d.getElementById("nx").innerHTML = nx ? "<b>Next:</b> " : "";
+  d.getElementById("nx").append(nx);
+}
+function openNotes(){
+  nw = window.open("", "recall-pilot-notes", "width=600,height=680");
+  if (!nw) return;
+  nw.document.open();
+  nw.document.write(`<!doctype html><meta charset="utf-8"><title>Notes · Recall Pilot</title><style>
+    body{font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;margin:0;padding:22px 26px 60px;background:#0b2f30;color:#fff}
+    #h{font-size:14px;color:#8fe6cf;letter-spacing:.06em;text-transform:uppercase}
+    #now{font-size:25px;line-height:1.4;margin:16px 0 26px}
+    #nx{font-size:17px;line-height:1.4;color:#a9c4be;border-top:1px solid #1f4f4a;padding-top:14px}
+    #nx b{color:#8fe6cf}
+    #t{position:fixed;right:20px;bottom:14px;font-size:20px;color:#a9c4be;font-variant-numeric:tabular-nums}
+    #k{position:fixed;left:26px;bottom:16px;font-size:12px;color:#6f8e88}
+  </style><div id="h"></div><div id="now"></div><div id="nx"></div><div id="t">0:00</div><div id="k">→ next step · ← back · the keys also work in this window</div>`);
+  nw.document.close();
+  nw.addEventListener("keydown", onKey);
+  pushNotes();
+}
+setInterval(() => {
+  if (!nw || nw.closed || !t0) return;
+  const s = Math.floor((Date.now() - t0) / 1000);
+  nw.document.getElementById("t").textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+}, 1000);
+
+/* ---------- chrome ---------- */
+const bar = $("#bar"), menu = $("#menu");
+slides.forEach((s, k) => {
+  const d = document.createElement("div"); d.className = "dot"; d.dataset.tip = `${k + 1} · ${s.dataset.title}`;
+  d.onclick = () => go(k, maxB(k)); bar.appendChild(d);
+  const a = document.createElement("a"); a.href = "#" + (k + 1); a.textContent = `${k + 1}. ${s.dataset.title}`;
+  a.onclick = e => { e.preventDefault(); go(k, maxB(k)); menu.style.display = "none"; }; menu.appendChild(a);
+});
+menu.insertAdjacentHTML("beforeend", "<p>→ next step · ← back · ↓ ↑ next / previous slide<br>R replay slide · N notes · F fullscreen · M this list</p>");
+const toggleMenu = () => { menu.style.display = menu.style.display === "block" ? "none" : "block"; };
+const fullscreen = () => (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen()).catch(() => {});
+$("#menuBtn").onclick = toggleMenu; $("#fsBtn").onclick = fullscreen; $("#notesBtn").onclick = openNotes;
+const FS_IN = "M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5", FS_OUT = "M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5";
+const barFs = document.createElement("button"); barFs.className = "barfs"; barFs.setAttribute("aria-label", "Fullscreen (F)");
+const setBarFs = () => { const on = !!document.fullscreenElement; barFs.dataset.tip = on ? "Exit fullscreen (F)" : "Fullscreen (F)";
+  barFs.innerHTML = `<svg viewBox="0 0 24 24"><path d="${on ? FS_OUT : FS_IN}"/></svg>`; };
+barFs.onclick = e => { e.stopPropagation(); fullscreen(); barFs.blur(); };
+setBarFs(); bar.appendChild(barFs); document.addEventListener("fullscreenchange", setBarFs);
+function onKey(e){
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
+  const k = e.key;
+  if (["ArrowRight", "PageDown", " ", "Enter"].includes(k)) { e.preventDefault(); next(); }
+  else if (["ArrowLeft", "PageUp", "Backspace"].includes(k)) { e.preventDefault(); prev(); }
+  else if (k === "ArrowDown") { e.preventDefault(); go(cur + 1, 0); }
+  else if (k === "ArrowUp") { e.preventDefault(); go(cur - 1, 0); }
+  else if (k === "Home") go(0, 0);
+  else if (k === "End") go(slides.length - 1, maxB(slides.length - 1));
+  else if (/^[1-9]$/.test(k) && +k <= slides.length) go(+k - 1, maxB(+k - 1));
+  else if (k.toLowerCase() === "f") fullscreen();
+  else if (k.toLowerCase() === "m") toggleMenu();
+  else if (k.toLowerCase() === "n") openNotes();
+  else if (k.toLowerCase() === "r") { const b = beat; go(cur, 0); if (b === 0) render(-1, true); }
+}
+document.addEventListener("keydown", onKey);
+stage.addEventListener("click", e => {
+  if (e.target.closest(".hot")) return;
+  const r = stage.getBoundingClientRect();
+  if (e.clientX - r.left < r.width * 0.25) prev(); else next();
+});
+/* swipe on phones and tablets */
+let sx = null;
+stage.addEventListener("touchstart", e => { sx = e.touches[0].clientX; }, {passive: true});
+stage.addEventListener("touchend", e => {
+  if (sx === null) return; const dx = e.changedTouches[0].clientX - sx; sx = null;
+  if (Math.abs(dx) > 50) { e.preventDefault(); if (dx < 0) next(); else prev(); }
+});
+const [h1, h2] = location.hash.slice(1).split(".").map(n => parseInt(n) || 0);
+go((h1 || 1) - 1, h2);
+}
+</script>
+</body>
+</html>
