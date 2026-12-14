@@ -205,6 +205,31 @@ html,body{height:100%;background:#071c1b;overflow:hidden;font-family:"Work Sans"
 .nx.n1{top:286px} .nx.n2{top:356px} .nx.n3{top:426px}
 .s6 .limit{left:784px;top:506px;width:411px;font-size:17px;line-height:1.4}
 
+/* ---------- data: the dataset comparison ---------- */
+.dv{left:85px;top:152px;width:704px;height:448px;padding:20px 26px 0}
+.dv-hd{display:flex;justify-content:space-between;align-items:baseline;height:34px}
+.dv-hd b{font-size:20px;font-weight:600;letter-spacing:-.01em}
+.dv-hd span{font-size:16px;color:var(--muted)}
+.br{height:48px;display:grid;grid-template-columns:262px 1fr;align-items:center;border-top:1px solid var(--line)}
+.br .bn{font-size:17px;font-weight:600;white-space:nowrap}
+.br .bn small{font-size:15px;font-weight:400;color:var(--muted)}
+.br .bt{position:relative;height:22px}
+.br .bt i{position:absolute;left:0;top:0;height:22px;width:0;border-radius:6px;background:#c9d5d1;transition:width .8s cubic-bezier(.3,.7,.2,1)}
+.br .bt b{position:absolute;top:0;left:calc(var(--w) + 12px);line-height:22px;font-size:18px;font-weight:600;color:var(--ink-2);font-variant-numeric:tabular-nums;opacity:0;transition:opacity .4s}
+.sd.active .br.o .bt i{width:var(--w);transition-delay:calc(var(--i)*130ms + 350ms)}
+.sd.active .br.o .bt b{opacity:1;transition-delay:calc(var(--i)*130ms + 950ms)}
+.br.us{background:linear-gradient(90deg,#eaf6f1,#fff 70%);margin:0 -14px;padding:0 14px;border-radius:12px;border-top:0}
+.br.us .bn{color:var(--pine);font-size:19px}
+.br.us .bt i{background:var(--grad-btn)}
+.br.us.on .bt i{width:var(--w);transition-delay:.25s}
+.br.us .bt b{font-size:24px;color:var(--pine);top:-2px;opacity:1}
+.br.us + .br{border-top:0}
+.dt{left:820px;width:375px;height:100px;display:flex;align-items:center;gap:18px;padding:0 24px}
+.dt b{font-size:46px;line-height:1;font-weight:600;letter-spacing:-.03em;color:var(--pine);font-variant-numeric:tabular-nums;min-width:150px}
+.dt span{font-size:18px;line-height:1.3;color:var(--ink-2)}
+.dt.t1{top:152px} .dt.t2{top:266px} .dt.t3{top:380px}
+.sd .syn{left:820px;top:500px;height:40px;padding:0 18px;font-size:17px}
+
 /* ---------- chrome ---------- */
 #bar{position:fixed;left:50%;transform:translateX(-50%);bottom:8px;display:flex;align-items:center;gap:8px;z-index:5;padding:7px 12px;border-radius:999px;background:rgba(7,28,27,.78);opacity:.35;transition:opacity .25s}
 #bar:hover,#tools:hover{opacity:1}
@@ -287,7 +312,29 @@ html,body{height:100%;background:#071c1b;overflow:hidden;font-family:"Work Sans"
   <span class="brand">Recall Pilot · AIPM capstone</span><span class="num"></span>
 </section>
 
-<!-- 4 · demo and next -->
+<!-- 4 · data -->
+<section class="slide sd light" data-title="Data" data-beats="2">
+  <div class="hero"></div>
+  <h2 class="hd">Data: no public dataset fits, so we built one</h2>
+  <div class="dv cardbox in" role="img" aria-label="Bar chart: fit for this capstone, in points of 57. Ours 51, CPRD Aurum 36, Synthea 30, DE-SynPUF 23, Kaggle no-show 23, UCI Diabetes 23, MII test data 22, MIMIC-IV 22.">
+    <div class="dv-hd"><b>Fit for this capstone</b><span>points of 57</span></div>
+    <div class="br us" data-b="1" style="--w:89.5%"><span class="bn">Ours <small>· German GP</small></span><span class="bt"><i></i><b data-count="51">51</b></span></div>
+    <div class="br o" style="--w:63.2%;--i:0"><span class="bn">CPRD Aurum <small>· UK GP</small></span><span class="bt"><i></i><b>36</b></span></div>
+    <div class="br o" style="--w:52.6%;--i:1"><span class="bn">Synthea <small>· US, simulated</small></span><span class="bt"><i></i><b>30</b></span></div>
+    <div class="br o" style="--w:40.4%;--i:2"><span class="bn">DE-SynPUF <small>· US claims</small></span><span class="bt"><i></i><b>23</b></span></div>
+    <div class="br o" style="--w:40.4%;--i:3"><span class="bn">Kaggle no-show <small>· Brazil</small></span><span class="bt"><i></i><b>23</b></span></div>
+    <div class="br o" style="--w:40.4%;--i:4"><span class="bn">UCI Diabetes <small>· US hospital</small></span><span class="bt"><i></i><b>23</b></span></div>
+    <div class="br o" style="--w:38.6%;--i:5"><span class="bn">MII test data <small>· DE hospital</small></span><span class="bt"><i></i><b>22</b></span></div>
+    <div class="br o" style="--w:38.6%;--i:6"><span class="bn">MIMIC-IV <small>· US intensive care</small></span><span class="bt"><i></i><b>22</b></span></div>
+  </div>
+  <div class="dt t1 cardbox" data-b="2"><b data-count="18">18</b><span>years of history</span></div>
+  <div class="dt t2 cardbox" data-b="2" style="--d:.15s"><b data-count="10169">10,169</b><span>patients</span></div>
+  <div class="dt t3 cardbox" data-b="2" style="--d:.3s"><b data-count="1.7" data-dec="1" data-suf=" M">1.7 M</b><span>rows to clean</span></div>
+  <span class="pill am syn" data-b="2" style="--d:.45s">Synthetic · no real patients</span>
+  <span class="brand">Recall Pilot · AIPM capstone</span><span class="num"></span>
+</section>
+
+<!-- 5 · demo and next -->
 <section class="slide s6 light" data-title="Demo and next" data-beats="2">
   <div class="hero"></div>
   <h2 class="hd">Prototype demo, then three cheap checks</h2>
@@ -319,7 +366,8 @@ html,body{height:100%;background:#071c1b;overflow:hidden;font-family:"Work Sans"
 
 <script>
 {
-/* Speaker notes, word for word from the PowerPoint. One entry per step; a step without its own note keeps the one before it. */
+/* Speaker notes: slides 1-3 and 5 word for word from the PowerPoint, slide 4 (data) written for the web deck.
+   One entry per step; a step without its own note keeps the one before it. */
 const NOTES = [
   { 0: "Recall Pilot helps one practice, Praxis Dr. Balan, make sure patients due for their Gesundheits-Check-up or DMP follow-up get reminded. The picture shows the idea in one glance: a weekly worklist where most patients are ticked and reminded, one is flagged for a check, and one is locked because there is no consent. Everything we show is at discovery stage: hypotheses and fictional data, not findings. Three words you will hear: MFA is the user, the medical assistant. DMP is the chronic-care programme whose follow-ups we track. T2med is the practice software where the data lives today." },
   { 0: "At Praxis Dr. Balan, nobody has fixed time to find patients due for a check-up or DMP follow-up and contact them. One user: the MFA who does this once a week. Recall competes with phone, check-in and prescriptions. Her job to be done, in our wording: when patients are due and haven’t come in, I want to remind the right ones quickly, and contact nobody by mistake. She would adopt it if it is faster than today, the list can be trusted, and it causes no extra calls.",
@@ -332,6 +380,9 @@ const NOTES = [
     4: "Step 4, send: one neutral German message, consent only. Simulated.",
     5: "Step 5, status: reminded patients return after 8 weeks without a visit.",
     6: "Deliberately small: no AI, because who is due follows fixed rules. No booking, no phone, no T2med integration. The alternative we must beat is T2med plus a fixed weekly routine. We reconsider if few patients are overdue, T2med already does it, few are reachable, there are no free slots, or MFAs see it as extra work." },
+  { 0: "Before the demo, the data it runs on. We looked for a dataset to build and test the weekly list on. The bars are seven well-known health datasets, scored on what this capstone needs: a German GP setting, recall content like check-ups, DMP and appointments, messy data to clean, long patient histories, care in hospitals and with specialists, real patterns, whether we may use it and show rows, and size. 57 points at most. The closest real thing is CPRD Aurum, British GP records, at 36, but only approved research projects get access. MIMIC-IV is real US intensive-care data and needs a data use agreement. Synthea is American and too clean. No public dataset of German GP patients exists.",
+    1: "So we built one: 51 of 57. To be fair, the points follow our own needs, so a dataset built for them wins by design. Where ours loses: it is not real, and one practice is small.",
+    2: "What is in it: 18 years of one GP practice, about 10,000 patients, 1.7 million rows across two practice systems, with hospital stays, specialists, medicines from elsewhere, nursing homes and deaths, all with real ICD-10-GM codes. Synthetic patients, calibrated to published figures for GP practices in Landkreis Rosenheim and Bayern. No real patient data. So a result from it shows that a method works, never how much it would help the real practice. The full comparison is in data/COMPARISON.md." },
   { 0: "The animation on the left loops through one week: rows are ticked, the checks flag a duplicate and an already-booked patient, the batch is sent and statuses appear. Then switch to the live prototype. 1) Select all ready: flagged and no-consent patients are left out. 2) Open “Why due?” on a row: every patient is explained by a rule. 3) Resolve the checks: remove Josef Hueber as a duplicate, Franz Moser as already booked, Thomas Wimmer as moving away; mark Michael Hofer’s number as corrected. 4) Compare message wording A and B, with the phone preview and SMS length. 5) Send: watch the statuses come in, and record one booking. 6) Switch the rules to baseline and select all again: the traps are now selected and the invalid number fails at sending. That difference is our data feature.",
     1: "Our recommendation is research first. The checks are ordered by cost, and each one can stop us more cheaply than the prototype can confirm the idea. T1, at most one day: if T2med already does it, we recommend a routine, not a product, and that is a valid result. T2: observe 2 to 3 MFAs and time the current process. T3: totals counted inside the practice only. Then the prototype test with 3 MFAs passes if 2 of 3 beat today’s time, no trap is sent, and 2 of 3 name a concrete weekly slot.",
     2: "Close with the limitation: the value claim, more bookings, can only be tested in a real pilot run by the practice itself." }
@@ -358,8 +409,8 @@ function fit(){
 }
 window.addEventListener("resize", fit); fit();
 
-/* ---------- slide 7: the worklist mock-up plays one week, then starts over ---------- */
-const DEMO = 3;
+/* ---------- slide 5: the worklist mock-up plays one week, then starts over ---------- */
+const DEMO = 4;
 const rows = $$("#demo .mr");
 let timers = [];
 const stopDemo = () => { timers.forEach(clearTimeout); timers = []; };
@@ -380,6 +431,34 @@ function playDemo(){
 }
 hooks[DEMO] = (b, prev, entering) => { if (!entering) return; if (calm) endDemo(); else playDemo(); };
 endDemo();
+
+/* ---------- slide 4: the comparison bars; our score and the facts count up ---------- */
+const DATA = 3;
+const counters = $$("[data-count]", slides[DATA]);
+const stepOf = el => +el.closest("[data-b]").dataset.b;
+const fmt = (el, v) => { const d = +(el.dataset.dec || 0); el.textContent = (d ? v.toFixed(d) : Math.round(v).toLocaleString("en-US")) + (el.dataset.suf || ""); };
+let gen = 0;
+function countUp(els){
+  const g = gen, t0 = performance.now();
+  const tick = t => {
+    if (g !== gen) return;
+    const p = Math.min(1, (t - t0) / 1100), e = 1 - Math.pow(1 - p, 3);
+    els.forEach(el => fmt(el, +el.dataset.count * e));
+    if (p < 1) requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+}
+hooks[DATA] = (b, prev, entering) => {
+  gen++;
+  const fresh = [];
+  counters.forEach(el => {
+    const k = stepOf(el);
+    if (b < k) fmt(el, 0);
+    else if (!entering && prev < k && !calm) { fmt(el, 0); fresh.push(el); }
+    else fmt(el, +el.dataset.count);
+  });
+  if (fresh.length) countUp(fresh);
+};
 
 /* ---------- engine ---------- */
 function render(prev, entering){
