@@ -62,7 +62,7 @@ html,body{height:100%;background:#071c1b;overflow:hidden;font-family:"Work Sans"
 /* ---------- 1 · cover ---------- */
 .c-tag{left:85px;top:222px;height:36px;padding:0 15px;border-radius:999px;background:rgba(255,201,120,.16);border:1px solid rgba(255,201,120,.55);color:#ffe0ae;font-size:16px;font-weight:500;display:flex;align-items:center}
 .c-h1{left:85px;top:268px;font-size:88px;line-height:1.08;font-weight:600;letter-spacing:-.035em;color:#fff}
-.c-sub{left:85px;top:384px;width:600px;font-size:24px;line-height:1.35;color:rgba(255,255,255,.84)}
+.c-sub{left:85px;top:384px;width:640px;font-size:24px;line-height:1.35;color:rgba(255,255,255,.84)}
 .c-who{left:85px;top:440px;font-size:18px;font-weight:500;color:var(--mint-2)}
 .wl{left:747px;top:173px;width:427px;height:373px;border-radius:20px;background:#fff;overflow:hidden;box-shadow:0 0 0 1px rgba(17,64,57,.07),0 34px 70px -24px rgba(0,0,0,.6)}
 .wl-top{height:52px;background:var(--wash);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 21px}
@@ -189,7 +189,7 @@ html,body{height:100%;background:#071c1b;overflow:hidden;font-family:"Work Sans"
 .pb .per-ic{width:72px;height:72px} .pb .per-ic svg{width:42px;height:42px}
 .pb .per-top h3{font-size:28px} .pb .per-top p{font-size:18px}
 .busy{display:flex;gap:12px;margin-top:26px}
-.busy .pill{height:46px;padding:0 20px;font-size:19px}
+.busy .pill{height:46px;padding:0 15px;font-size:18px}
 .slip{margin-top:18px;height:76px;border-radius:18px;border:2px dashed var(--check-line);background:var(--check-bg);display:flex;align-items:center;justify-content:space-between;padding:0 18px 0 24px;font-size:26px;font-weight:600;color:var(--check-ink)}
 .slip .pill{background:#fff;height:38px;font-size:17px}
 .sp .p-num{top:506px;height:96px;display:flex;align-items:center;gap:18px;padding:0 26px}
@@ -230,6 +230,23 @@ html,body{height:100%;background:#071c1b;overflow:hidden;font-family:"Work Sans"
 .dt.t1{top:152px} .dt.t2{top:266px} .dt.t3{top:380px}
 .sd .syn{left:820px;top:500px;height:40px;padding:0 18px;font-size:17px}
 
+/* ---------- roadmap: phases, gates and data-protection layers (Option B) ---------- */
+.ph{top:152px;width:262px;height:236px;padding:20px 20px 0;display:flex;flex-direction:column;overflow:hidden}
+.ph.p1{left:85px} .ph.p2{left:367px} .ph.p3{left:649px} .ph.p4{left:931px}
+.ph .tg{font-size:15px;font-weight:600;color:var(--muted);white-space:nowrap}
+.ph.now{box-shadow:0 0 0 2px var(--green),0 18px 40px -22px rgba(17,64,57,.4)}
+.ph.now .tg{color:var(--green)}
+.ph h3{font-size:25px;font-weight:600;letter-spacing:-.015em;margin-top:8px;white-space:nowrap}
+.ph p{font-size:17px;line-height:1.38;color:var(--muted);margin-top:8px}
+.ph .gt{margin:auto -20px 0;padding:0 20px;height:58px;border-top:1px dashed var(--check-line);background:var(--check-bg);display:flex;align-items:center;gap:11px;font-size:17px;font-weight:600;color:var(--check-ink);white-space:nowrap}
+.ph .gt i{width:13px;height:13px;border-radius:3px;background:var(--check-dot);transform:rotate(45deg);flex:none}
+.ly-h{left:85px;top:418px;font-size:22px;font-weight:600;letter-spacing:-.015em;white-space:nowrap}
+.ly{top:460px;width:356px;height:112px;border-radius:20px;padding:20px 24px}
+.ly.l1{left:85px;background:var(--ready-bg)} .ly.l2{left:461px;background:#c6e7dc} .ly.l3{left:839px;background:var(--grad)}
+.ly small{display:block;font-size:15px;font-weight:600;color:var(--green)}
+.ly b{display:block;font-size:24px;font-weight:600;letter-spacing:-.015em;margin-top:8px;color:var(--pine);white-space:nowrap}
+.ly.l3 small{color:var(--mint-2)} .ly.l3 b{color:#fff}
+
 /* ---------- chrome ---------- */
 #bar{position:fixed;left:50%;transform:translateX(-50%);bottom:8px;display:flex;align-items:center;gap:8px;z-index:5;padding:7px 12px;border-radius:999px;background:rgba(7,28,27,.78);opacity:.35;transition:opacity .25s}
 #bar:hover,#tools:hover{opacity:1}
@@ -255,9 +272,9 @@ html,body{height:100%;background:#071c1b;overflow:hidden;font-family:"Work Sans"
 
 <!-- 1 · cover -->
 <section class="slide s0 dark" data-title="Recall Pilot">
-  <div class="c-tag in">Discovery stage · hypotheses and fictional data</div>
+  <div class="c-tag in">Discovery stage · reframed after user research</div>
   <h1 class="c-h1 in" style="--d:.08s">Recall Pilot</h1>
-  <p class="c-sub in" style="--d:.16s">A weekly recall list for one GP practice</p>
+  <p class="c-sub in" style="--d:.16s">A weekly health check-up recall for one GP practice</p>
   <p class="c-who in" style="--d:.24s">Chris · Salah · Kashif · AIPM capstone, Neue Fische · December 2026</p>
   <div class="wl in" style="--d:.3s" role="img" aria-label="Illustration: a weekly worklist. Most patients are ticked and reminded, one is flagged for a check, one is locked.">
     <div class="wl-top"><i></i><b></b></div>
@@ -275,14 +292,14 @@ html,body{height:100%;background:#071c1b;overflow:hidden;font-family:"Work Sans"
 <!-- 2 · problem -->
 <section class="slide sp light" data-title="Problem" data-beats="2">
   <div class="hero"></div>
-  <h2 class="hd">Problem: due patients may never get reminded</h2>
+  <h2 class="hd">Problem: rare visitors never get a recall</h2>
   <div class="pb cardbox in">
     <div class="per-top">
-      <span class="per-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7z"/></svg></span>
-      <div><h3>The recall MFA</h3><p>Reception and admin</p></div>
+      <span class="per-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.6"/><path d="M2 20.5c0-4 3.1-6.4 7-6.4s7 2.4 7 6.4z"/><circle cx="17" cy="7.4" r="2.9"/><path d="M17 12.6c2.9 0 5 1.9 5 5.4h-4.6c-.3-2.1-1.3-3.8-2.8-4.9.7-.3 1.5-.5 2.4-.5z"/></svg></span>
+      <div><h3>Three roles, one weekly task</h3><p>Hypothetical: to be checked by observing 2–3 MFAs</p></div>
     </div>
-    <div class="busy"><span class="pill gy">Phone</span><span class="pill gy">Check-in</span><span class="pill gy">Prescriptions</span></div>
-    <div class="slip"><span>Recall</span><span class="pill am">No fixed time</span></div>
+    <div class="busy"><span class="pill bl">Recall owner</span><span class="pill bl">Front-desk MFA</span><span class="pill bl">Practice manager</span></div>
+    <div class="slip"><span>Recall in T2med</span><span class="pill am">Set by hand, one by one</span></div>
   </div>
   <h3 class="who-h" data-b="1">Who the reminders reach</h3>
   <div class="who w1 cardbox" data-b="1" style="--d:.1s"><span>Frequent visitors</span><span class="pill gy">Not needed</span></div>
@@ -290,22 +307,22 @@ html,body{height:100%;background:#071c1b;overflow:hidden;font-family:"Work Sans"
   <div class="who w3 cardbox" data-b="1" style="--d:.4s"><span>New patients</span><span class="pill am">Maybe falsely due</span></div>
   <div class="who w4 cardbox" data-b="1" style="--d:.55s"><span>No consent</span><span class="pill rd">Never contacted</span></div>
   <div class="p-num x1" data-b="2"><b>1</b><span>statement so far</span></div>
-  <div class="p-num x2" data-b="2" style="--d:.2s"><b>0</b><span>observations</span></div>
-  <div class="p-num x3" data-b="2" style="--d:.4s"><b>0</b><span>counts of overdue patients</span></div>
+  <div class="p-num x2" data-b="2" style="--d:.2s"><b>4</b><span>simulated interviews, not evidence</span></div>
+  <div class="p-num x3" data-b="2" style="--d:.4s"><b>0</b><span>real observations or counts</span></div>
   <span class="brand">Recall Pilot · AIPM capstone</span><span class="num"></span>
 </section>
 
 <!-- 3 · solution -->
 <section class="slide s5 light" data-title="Solution" data-beats="6">
   <div class="hero tall"></div>
-  <h2 class="hd">Solution: a weekly list to review and send</h2>
-  <p class="lead">From “search and remember” to “review and send”: about 15 minutes a week.</p>
+  <h2 class="hd">Solution: one weekly check-up list to review</h2>
+  <p class="lead">From “set recalls one by one” to “review one list”: about 15 minutes a week.</p>
   <div class="track"><i></i></div>
-  <div class="step cardbox e1" data-b="1"><span class="n">1</span><h3>Weekly list</h3><p>Who is due, and why</p></div>
+  <div class="step cardbox e1" data-b="1"><span class="n">1</span><h3>Weekly list</h3><p>Everyone due, and why</p></div>
   <div class="step cardbox e2" data-b="2"><span class="n">2</span><h3>Check</h3><p>Rules flag the traps</p></div>
   <div class="step cardbox e3" data-b="3"><span class="n">3</span><h3>Review</h3><p>The MFA decides</p></div>
-  <div class="step cardbox e4" data-b="4"><span class="n">4</span><h3>Send</h3><p>Consent only</p></div>
-  <div class="step cardbox e5" data-b="5"><span class="n">5</span><h3>Status</h3><p>Back after 8 weeks</p></div>
+  <div class="step cardbox e4" data-b="4"><span class="n">4</span><h3>Send</h3><p>Draft text, consent only</p></div>
+  <div class="step cardbox e5" data-b="5"><span class="n">5</span><h3>Status</h3><p>Batches fit the free slots</p></div>
   <div class="guards">
     <span class="pill bl" style="--i:0">No AI: fixed rules are enough</span><span class="pill bl" style="--i:1">MFA approves every send</span><span class="pill bl" style="--i:2">No consent, no contact</span><span class="pill bl" style="--i:3">Fictional data only</span>
   </div>
@@ -344,17 +361,32 @@ html,body{height:100%;background:#071c1b;overflow:hidden;font-family:"Work Sans"
     <div class="mk-ch"><span><b>20</b> due</span><span><b>12</b> ready</span><span><b>5</b> need a check</span><span><b>3</b> no consent</span></div>
     <div class="mr" data-k="send"><span class="cb"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span><span class="nm">Anna Lechner</span><span class="ty">Check-up</span><span class="fl"></span><span class="stt"><span class="pill gn">Sent</span></span></div>
     <div class="mr" data-k="flag"><span class="cb"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span><span class="nm">Josef Hueber</span><span class="ty">Check-up</span><span class="fl">Possible duplicate</span><span class="stt"><span class="pill gy">Removed</span></span></div>
-    <div class="mr" data-k="send"><span class="cb"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span><span class="nm">Monika Seidl</span><span class="ty">DMP</span><span class="fl"></span><span class="stt"><span class="pill gn">Sent</span></span></div>
+    <div class="mr" data-k="send"><span class="cb"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span><span class="nm">Monika Seidl</span><span class="ty">Check-up</span><span class="fl"></span><span class="stt"><span class="pill gn">Sent</span></span></div>
     <div class="mr lock" data-k="lock"><span class="cb"></span><span class="nm">Petra Bauer</span><span class="ty">Check-up</span><span class="fl"></span><span class="stt"><span class="pill rd">No consent</span></span></div>
-    <div class="mr" data-k="flag"><span class="cb"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span><span class="nm">Franz Moser</span><span class="ty">DMP</span><span class="fl">Already booked</span><span class="stt"><span class="pill gy">Removed</span></span></div>
+    <div class="mr" data-k="flag"><span class="cb"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span><span class="nm">Franz Moser</span><span class="ty">Check-up</span><span class="fl">Already booked</span><span class="stt"><span class="pill gy">Removed</span></span></div>
     <div class="mr" data-k="send"><span class="cb"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span><span class="nm">Rosa Pichler</span><span class="ty">Check-up</span><span class="fl"></span><span class="stt"><span class="pill gn">Sent</span></span></div>
   </div>
   <a class="open hot in" style="--d:.2s" href="https://crsbln.github.io/aipm-recall-pilot-deck/dashboard/" target="_blank" rel="noopener">Open the live prototype <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
   <h3 class="mv-h" data-b="1">Next: three cheap checks</h3>
-  <div class="nx n1 cardbox" data-b="1" style="--d:.1s"><b class="pill bl">T1</b>Does T2med already do this?</div>
+  <div class="nx n1 cardbox" data-b="1" style="--d:.1s"><b class="pill bl">T1</b>Can T2med list everyone due?</div>
   <div class="nx n2 cardbox" data-b="1" style="--d:.25s"><b class="pill bl">T2</b>How does recall work today?</div>
   <div class="nx n3 cardbox" data-b="1" style="--d:.4s"><b class="pill bl">T3</b>Overdue, reachable, bookable?</div>
   <p class="limit" data-b="2"><b>Not proven by any prototype:</b> whether reminded patients actually book.</p>
+  <span class="brand">Recall Pilot · AIPM capstone</span><span class="num"></span>
+</section>
+
+<!-- 6 · roadmap -->
+<section class="slide sr light" data-title="Roadmap" data-beats="1">
+  <div class="hero"></div>
+  <h2 class="hd">Roadmap: validate first, build only through gates</h2>
+  <div class="ph p1 now cardbox in" style="--d:.1s"><span class="tg">Phase 1 · we are here</span><h3>Validate</h3><p>T1–T3: three cheap checks</p><span class="gt"><i></i>M1 · Go to test</span></div>
+  <div class="ph p2 cardbox in" style="--d:.35s"><span class="tg">Phase 2</span><h3>Test the workflow</h3><p>3 MFAs, 20 fictional patients</p><span class="gt"><i></i>M2 · Pilot approved</span></div>
+  <div class="ph p3 cardbox in" style="--d:.6s"><span class="tg">Phase 3 · run by the practice</span><h3>Practice pilot</h3><p>Consented patients, totals only</p><span class="gt"><i></i>M3 · Value shown</span></div>
+  <div class="ph p4 cardbox in" style="--d:.85s"><span class="tg">Phase 4</span><h3>Decide</h3><p>Routine, T2med, or stop</p><span class="gt"><i></i>M4 · Go-live decision</span></div>
+  <h3 class="ly-h" data-b="1">Data protection: stricter the closer we get to real patients</h3>
+  <div class="ly l1" data-b="1" style="--d:.1s"><small>Phases 1–2 · team</small><b>Fictional data only</b></div>
+  <div class="ly l2" data-b="1" style="--d:.25s"><small>Phases 1 and 3 · counts</small><b>Totals, never names</b></div>
+  <div class="ly l3" data-b="1" style="--d:.4s"><small>Phases 3–4 · real patients</small><b>Data stays in the practice</b></div>
   <span class="brand">Recall Pilot · AIPM capstone</span><span class="num"></span>
 </section>
 
@@ -366,26 +398,28 @@ html,body{height:100%;background:#071c1b;overflow:hidden;font-family:"Work Sans"
 
 <script>
 {
-/* Speaker notes: slides 1-3 and 5 word for word from the PowerPoint, slide 4 (data) written for the web deck.
+/* Speaker notes: slides 1-3, 5 and 6 follow the Option B PowerPoint (Salah, 11 Dec 2026), slide 4 (data) written for the web deck.
    One entry per step; a step without its own note keeps the one before it. */
 const NOTES = [
-  { 0: "Recall Pilot helps one practice, Praxis Dr. Balan, make sure patients due for their Gesundheits-Check-up or DMP follow-up get reminded. The picture shows the idea in one glance: a weekly worklist where most patients are ticked and reminded, one is flagged for a check, and one is locked because there is no consent. Everything we show is at discovery stage: hypotheses and fictional data, not findings. Three words you will hear: MFA is the user, the medical assistant. DMP is the chronic-care programme whose follow-ups we track. T2med is the practice software where the data lives today." },
-  { 0: "At Praxis Dr. Balan, nobody has fixed time to find patients due for a check-up or DMP follow-up and contact them. One user: the MFA who does this once a week. Recall competes with phone, check-in and prescriptions. Her job to be done, in our wording: when patients are due and haven’t come in, I want to remind the right ones quickly, and contact nobody by mistake. She would adopt it if it is faster than today, the list can be trusted, and it causes no extra calls.",
-    1: "The four patient groups. The list only clearly helps rare visitors who gave consent. Frequent visitors are already caught at the counter, new patients may be falsely due, and patients without consent can never be contacted.",
-    2: "The honest numbers: one statement, from the project owner, zero observations, zero counts. This is the problem as we believe it, not as we have observed it. The cause is also an assumption: it could be missing time, but also no owner for the task, missing consent or no free slots. Discovery questions Q0 to Q5 decide which." },
-  { 0: "Our bet in one sentence: if an MFA gets a weekly list of due patients, reviews it and sends a neutral reminder in a few clicks, more due patients will book, with less effort than today. Both parts are unproven. Five steps, one click each.",
-    1: "Step 1, weekly list: fixed rules find who is due, and explain why.",
+  { 0: "Recall Pilot helps one practice, Praxis Dr. Balan, make sure patients due for their Gesundheits-Check-up get reminded. After our user research, the team narrowed the scope to check-ups only; DMP follow-ups are out. The picture shows the idea in one glance: a weekly worklist where most patients are ticked and reminded, one is flagged for a check, and one is locked because there is no consent. Everything we show is at discovery stage: hypotheses, desk research and fictional data, not findings from real users. Three words you will hear: MFA is the user, the medical assistant. Recall means inviting a patient back when something is due; T2med already has a recall feature, set patient by patient. T2med is the practice software where the data lives today." },
+  { 0: "Our user research changed the problem. Desk research showed T2med already has recalls, a list of due recalls and letters, but each recall is set by hand per patient, so patients who rarely come in may never get one. Our research also split the one “recall MFA” into three roles: the recall owner who runs the list, the front-desk MFA who takes the calls it causes, and the practice manager who decides if it is worth the time. These are hypotheses from desk research and simulated interviews, not real users. We deliberately did not invent biographies.",
+    1: "The four patient groups. The list only clearly helps rare visitors who gave consent. Frequent visitors are already caught at the counter, where T2med shows a check-up message when the record is opened, new patients may be falsely due, and patients without consent can never be contacted.",
+    2: "The honest numbers: one statement, from the project owner, four simulated interviews that are fictional and not evidence, and zero real observations or counts. This is the problem as we believe it, not as we have observed it. The cause is also an assumption: it could be missing time, but also no owner for the task, missing consent or no free slots. Discovery questions Q0 to Q5 decide which." },
+  { 0: "This is the reframed bet, after our user research: if the MFA gets one weekly, checked list of everyone due for a check-up, rare visitors get reminded too, with less effort than setting recalls one by one. It has two parts, reaching rare visitors and less effort, and both are unproven. If T2med can already list everyone due at once, the answer is to configure T2med plus a weekly routine, not a new product. Five steps, one click each. Check-ups only.",
+    1: "Step 1, weekly list: fixed rules find everyone due for a check-up, and why.",
     2: "Step 2 is our data feature: the baseline rule only finds who is due; the improved rule adds review checks for duplicates, existing bookings, moves and invalid numbers. That is the capstone’s baseline versus improved version, and both run on the same fictional test set.",
     3: "Step 3, review: the MFA decides: tick, or remove with a reason.",
-    4: "Step 4, send: one neutral German message, consent only. Simulated.",
-    5: "Step 5, status: reminded patients return after 8 weeks without a visit.",
-    6: "Deliberately small: no AI, because who is due follows fixed rules. No booking, no phone, no T2med integration. The alternative we must beat is T2med plus a fixed weekly routine. We reconsider if few patients are overdue, T2med already does it, few are reachable, there are no free slots, or MFAs see it as extra work." },
+    4: "Step 4, send: one draft text, consent only. The channel stays open: T2med can already print recall letters, and SMS or e-mail only come after the data protection officer approves.",
+    5: "Step 5, status: the first-run backlog goes out in batches that fit the free slots. Reminded patients with no visit in 8 weeks come back on the list.",
+    6: "Deliberately small: no AI, because who is due follows fixed rules. No booking, no phone, no T2med integration. The alternative we must beat is T2med plus a fixed weekly routine. We reconsider if few are overdue, T2med can list them all, few have consent, there are no free slots, or MFAs see it as extra work. We wrote these down before doing any research, so the evidence can actually stop us." },
   { 0: "Before the demo, the data it runs on. We looked for a dataset to build and test the weekly list on. The bars are seven well-known health datasets, scored on what this capstone needs: a German GP setting, recall content like check-ups, DMP and appointments, messy data to clean, long patient histories, care in hospitals and with specialists, real patterns, whether we may use it and show rows, and size. 57 points at most. The closest real thing is CPRD Aurum, British GP records, at 36, but only approved research projects get access. MIMIC-IV is real US intensive-care data and needs a data use agreement. Synthea is American and too clean. No public dataset of German GP patients exists.",
     1: "So we built one: 51 of 57. To be fair, the points follow our own needs, so a dataset built for them wins by design. Where ours loses: it is not real, and one practice is small.",
-    2: "What is in it: 18 years of one GP practice, about 10,000 patients, 1.7 million rows across two practice systems, with hospital stays, specialists, medicines from elsewhere, nursing homes and deaths, all with real ICD-10-GM codes. Synthetic patients, calibrated to published figures for GP practices in Landkreis Rosenheim and Bayern. No real patient data. So a result from it shows that a method works, never how much it would help the real practice. The full comparison is in data/COMPARISON.md." },
-  { 0: "The animation on the left loops through one week: rows are ticked, the checks flag a duplicate and an already-booked patient, the batch is sent and statuses appear. Then switch to the live prototype. 1) Select all ready: flagged and no-consent patients are left out. 2) Open “Why due?” on a row: every patient is explained by a rule. 3) Resolve the checks: remove Josef Hueber as a duplicate, Franz Moser as already booked, Thomas Wimmer as moving away; mark Michael Hofer’s number as corrected. 4) Compare message wording A and B, with the phone preview and SMS length. 5) Send: watch the statuses come in, and record one booking. 6) Switch the rules to baseline and select all again: the traps are now selected and the invalid number fails at sending. That difference is our data feature.",
-    1: "Our recommendation is research first. The checks are ordered by cost, and each one can stop us more cheaply than the prototype can confirm the idea. T1, at most one day: if T2med already does it, we recommend a routine, not a product, and that is a valid result. T2: observe 2 to 3 MFAs and time the current process. T3: totals counted inside the practice only. Then the prototype test with 3 MFAs passes if 2 of 3 beat today’s time, no trap is sent, and 2 of 3 name a concrete weekly slot.",
-    2: "Close with the limitation: the value claim, more bookings, can only be tested in a real pilot run by the practice itself." }
+    2: "What is in it: 18 years of one GP practice, about 10,000 patients, 1.7 million rows across two practice systems, with hospital stays, specialists, medicines from elsewhere, nursing homes and deaths, all with real ICD-10-GM codes. Synthetic patients, calibrated to published figures for GP practices in Landkreis Rosenheim and Bayern. No real patient data. So a result from it shows that a method works, never how much it would help the real practice. The team now looks at check-ups only; the DMP data stays in the export, as it would in a real one, so filtering it out is part of the cleaning. The full comparison is in data/COMPARISON.md." },
+  { 0: "The animation on the left loops through one week: rows are ticked, the checks flag a duplicate and an already-booked patient, the batch is sent and statuses appear. Then switch to the live prototype. 1) Select all ready: flagged and no-consent patients are left out. 2) Open “Why due?” on a row: every patient is explained by a rule. 3) Resolve the checks: remove Josef Hueber as a duplicate, Franz Moser as already booked, Thomas Wimmer as moving away; mark Michael Hofer’s number as corrected. 4) Filter to rare visitors: the patients nobody puts on a recall by hand. Open the preview: one draft text, and the channel is still open. 5) Send: watch the statuses come in, and record one booking. 6) Switch the rules to baseline and select all again: the traps are now selected and the invalid number fails at sending. That difference is our data feature.",
+    1: "Our recommendation is research first. The checks are ordered by cost, and each one can stop us more cheaply than the prototype can confirm the idea. T1, at most one day: if T2med can already list everyone due at once, we recommend configuring it plus a weekly routine, not a new product, and that is a valid result. T2: observe 2 to 3 MFAs and time the current process. T3: totals counted inside the practice only. Then the prototype test with 3 MFAs passes if 2 of 3 beat today’s time, no trap is sent, and 2 of 3 name a concrete weekly slot.",
+    2: "Close with the limitation: the value claim, more bookings, can only be tested in a real pilot run by the practice itself." },
+  { 0: "This is the whole project on one page. We are in phase 1: we validate the idea and check that the data exists before we build anything. Each phase ends in a gate, and each gate can stop or reframe the project: if T2med can already list everyone due, we recommend configuring it plus a routine; if few patients are overdue or few have consent, we stop or change channel.",
+    1: "Data protection gets stricter as we get closer to real patients: the team only ever works with fictional data, counts happen inside the practice, and real patient data never leaves the practice systems. Every legal question, including consent and whether an impact assessment is needed, goes to the practice’s data protection officer. We do not interpret the law ourselves. We give no calendar dates yet, because the DPO and the practice availability are still open." }
 ];
 const noteAt = (i, b) => { const n = NOTES[i] || {}; for (let k = b; k >= 0; k--) if (n[k]) return n[k]; return ""; };
 const noteNext = (i, b) => {

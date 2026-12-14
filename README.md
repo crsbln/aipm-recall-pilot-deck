@@ -1,6 +1,6 @@
 # Recall Pilot · presentation
 
-The slides for Recall Pilot, a weekly recall list for one GP practice (AIPM capstone, Neue Fische, December 2026).
+The slides for Recall Pilot, a weekly health check-up recall for one GP practice (AIPM capstone, Neue Fische, December 2026).
 Discovery stage: hypotheses and fictional data only.
 
 **Open the slides:** https://crsbln.github.io/aipm-recall-pilot-deck/presentation/

@@ -197,6 +197,7 @@ kbd{font-family:var(--font);font-size:12px;font-weight:500;min-width:22px;height
 .nm{font-weight:500;color:var(--ink);overflow-wrap:anywhere}
 .c-rec{display:flex;flex-direction:column}
 .rt{color:var(--ink)}
+.rv{display:inline-flex;align-items:center;height:19px;padding:0 7px;margin-left:5px;border-radius:999px;border:1px solid var(--green);color:var(--green);font-size:11px;font-weight:600;line-height:1;vertical-align:1px;white-space:nowrap}
 .c-con{display:flex;align-items:flex-start;gap:8px}
 .c-con>.ic{color:var(--subtle);margin-top:2px}
 .c-con .num{overflow-wrap:anywhere;color:var(--ink-2)}
@@ -806,7 +807,7 @@ body{background:#f1f5f3;font-size:15px;overflow-x:clip}
    ===================================================================== */
 const T = {
   en: {
-    docTitle: 'Recall Pilot · Due this week · Praxis Dr. Balan (usability test, simulated)',
+    docTitle: 'Recall Pilot · Check-ups due this week · Praxis Dr. Balan (usability test, simulated)',
     skip: 'Skip to the patient list',
     practice: 'Praxis Dr. Balan · Bad Aibling',
     testLabel: 'Usability test · all data simulated',
@@ -821,7 +822,7 @@ const T = {
     reset: 'Reset demo',
     guardrails: 'Guardrails',
 
-    title: 'Due this week',
+    title: 'Check-ups due this week',
     kw: 'KW 50 · 7.–13. Dezember 2026',
     stReady: (r, n) => `${r} of ${n} ready to remind`,
     stSending: n => `${n} sending`,
@@ -836,7 +837,7 @@ const T = {
     segAria: s => `Breakdown of this week: ${s}`,
     searchLabel: 'Search patients by name, ID, phone or e-mail',
     searchPh: 'Search name, ID, phone, e-mail',
-    typeLabel: 'Recall type',
+    typeLabel: 'Show',
     typeAll: 'All due',
     showing: (v, n) => `Showing ${v} of ${n}`,
     clearFilters: 'Clear filters',
@@ -851,10 +852,13 @@ const T = {
     rowAria: (name, id, status) => `${name}, ${id}, ${status}`,
     sexF: 'F', sexM: 'M',
     never: 'never',
-    last: v => `last ${v}`,
-    rt: { c35: 'Check-up 35+', c18: 'Check-up 18–34', dmp: 'Chronic-care follow-up (DMP)' },
-    rtShort: { c35: 'Check-up 35+', c18: 'Check-up 18–34', dmp: 'DMP follow-up' },
-    iv: { c35: 'every 3 years', c18: 'once', dmp: 'quarterly' },
+    lastCu: v => v === 'never' ? 'no check-up yet' : `last check-up ${v}`,
+    lastVisit: v => `last visit ${v}`,
+    rareTag: 'Rare visitor',
+    rareTip: 'No visit for any reason in 12 months: T2med’s check-up message at the counter never shows',
+    rt: { c35: 'Check-up 35+', c18: 'Check-up 18–34', rare: 'Rare visitors' },
+    rtShort: { c35: 'Check-up 35+', c18: 'Check-up 18–34' },
+    iv: { c35: 'every 3 years', c18: 'once' },
     sms: 'SMS', email: 'E-mail',
     noConsent: 'No consent on record · not contacted',
     pill: { ready: 'Ready', off: 'Not selected', check: 'Check first', locked: 'No consent', removed: 'Removed', sending: 'Sending…', reminded: 'Reminded', failed: 'Failed', phone: 'Call planned' },
@@ -893,9 +897,9 @@ const T = {
     mailTo: n => `To: ${n} ${n === 1 ? 'patient' : 'patients'} · one e-mail each`,
     chars: len => `${len} / 160 characters`,
     parts: n => `${n} SMS`,
-    mailNote: 'Subject + the same neutral text',
+    mailNote: 'Subject + the same draft text',
     mailNote2: 'plain text, no attachment',
-    privacy: 'Same neutral text for every patient · names no illness · no diagnosis',
+    privacy: 'Draft text, the same for every patient · a check-up is offered to every adult, so it names no illness · channel still open: T2med can already print recall letters; SMS and e-mail only after the data protection officer approves',
     sendN: n => n === 1 ? 'Send 1 reminder' : `Send ${n} reminders`,
     sendNone: 'Send reminders',
     simNothing: 'Simulated: nothing is sent',
@@ -973,11 +977,11 @@ const T = {
     gTitle: 'Guardrails',
     gSub: 'What this list does and never does',
     guards: [
-      { t: 'Fixed rules, no AI', d: 'Check-up 35+ every 3 years; check-up 18–34 once; chronic-care (DMP) follow-up at the programme\'s interval (quarterly in this demo). No risk scoring, no diagnosis.' },
+      { t: 'Fixed rules, no AI', d: 'Health check-ups only: 35+ every 3 years, 18–34 once. Everyone due is listed, also patients who rarely visit, without setting recalls one by one. DMP follow-ups are out of scope. No risk scoring, no diagnosis.' },
       { t: 'Hard consent lock', d: 'No contact without recorded consent (GDPR / Schweigepflicht). Those patients are shown but can\'t be ticked.' },
-      { t: 'Human approval', d: 'Nothing is sent without the MFA\'s confirmation. One fixed neutral text. Failures are shown with a fix path.' }
+      { t: 'Human approval', d: 'Nothing is sent without the MFA\'s confirmation. One draft text for everyone; wording and channel need the data protection officer\'s approval before any real use. Failures are shown with a fix path.' }
     ],
-    gSim: 'Simulated: every patient and date, the T2med data import, sending SMS/e-mail, any booking.',
+    gSim: 'Simulated: every patient and date, the T2med data import, sending SMS/e-mail, any booking. Channel still open: T2med can already print recall letters.',
     gotIt: 'Got it',
 
     ovTitle: 'Overview',
@@ -1001,7 +1005,7 @@ const T = {
     qs: [
       { n: 'Q1', t: 'Current routine', d: 'How do MFAs find and remind due patients today?', s: 'open', x: 'Research in the practice' },
       { n: 'Q2', t: 'Overdue count', d: 'How many patients are overdue for a check-up?', s: 'open' },
-      { n: 'Q3', t: 'Existing tool', d: 'Does the practice software already offer a recall list?', s: 'open' },
+      { n: 'Q3', t: 'Existing tool', d: 'Can T2med list everyone due for a check-up at once, or only set recalls one by one?', s: 'open' },
       { n: 'Q4', t: 'Consent + contact data', d: 'What share of patients has consent and a phone number or e-mail on record?', s: 'open', live: 'q4' },
       { n: 'Q5', t: 'Free appointments', d: 'Are there enough free appointments for the patients we remind?', s: 'open' },
       { n: 'Q6', t: 'Fast and safe for MFAs', d: 'Can an MFA get through the list in under 15 minutes without a wrong send, and would they use it weekly?', s: 'here', live: 'q6' }
@@ -1081,8 +1085,8 @@ const t = T.en;
    2. Data (all synthetic)
    ===================================================================== */
 const MSG = {
-  de: { sms: 'Praxis Dr. Balan: Ihr nächster Termin in unserer Praxis ist fällig. Bitte rufen Sie uns an unter 08061 / 000-000 oder buchen Sie online.', subject: 'Ihr nächster Termin in der Praxis Dr. Balan' },
-  en: { sms: 'Praxis Dr. Balan: Your next appointment at Praxis Dr. Balan is due. Please call us on 08061 / 000-000 or book online.', subject: 'Your next appointment at Praxis Dr. Balan' }
+  de: { sms: 'Praxis Dr. Balan: Ihr Gesundheits-Check-up ist fällig. Bitte rufen Sie uns an unter 08061 / 000-000 oder buchen Sie online.', subject: 'Ihr Gesundheits-Check-up in der Praxis Dr. Balan' },
+  en: { sms: 'Praxis Dr. Balan: Your health check-up is due. Please call us on 08061 / 000-000 or book online.', subject: 'Your health check-up at Praxis Dr. Balan' }
 };
 const CONFLICT_DATE = '14.01.2027';
 const LIMIT = 15 * 60 * 1000;
@@ -1091,40 +1095,44 @@ const TREND = [{ kw: 46, due: 18, rem: 15 }, { kw: 47, due: 22, rem: 18 }, { kw:
 const REASONS = ['booked', 'moved', 'deceased', 'notdue', 'other'];
 const CHIPS = ['all', 'ready', 'check', 'locked', 'removed', 'reminded', 'failed'];
 const SEG_KEYS = ['ready', 'check', 'sending', 'reminded', 'failed', 'locked', 'removed'];
-/* id, name, age, sex, type, last visit, consent, channel, contact, flag */
+/* id, name, age, sex, check-up type, last check-up, consent, channel, contact, flag, last visit for any reason
+   Health check-ups only (Option B, 11 Dec 2026): the former DMP rows are check-up patients now. */
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const LIST_MONTH = 2026 * 12 + 11;   /* KW 50 = December 2026 */
+const monthsSince = v => { const [m, y] = v.split(' '); return LIST_MONTH - (+y * 12 + MONTHS.indexOf(m)); };
 const BASE = [
-  ['P-101', 'Sabine Weber', 42, 'F', 'c35', 'Nov 2023', 1, 'sms', '+49 171 5550192', ''],
-  ['P-102', 'Klaus-Dieter Hoffmann', 64, 'M', 'dmp', 'Sep 2026', 1, 'sms', '+49 160 5550148', ''],
-  ['P-103', 'Anneliese Bauer', 78, 'F', 'c35', 'Sep 2023', 0, '', '', ''],
-  ['P-104', 'Stefan Lindner', 39, 'M', 'c35', 'Dec 2023', 1, 'email', 's.lindner@example.org', ''],
-  ['P-105', 'Monika Maier', 55, 'F', 'c35', 'Nov 2023', 1, 'sms', '+49 172 5550884', 'conflict'],
-  ['P-106', 'Jürgen Wagner', 51, 'M', 'c35', 'Oct 2023', 1, 'sms', '+49 176 5550319', 'removed:booked'],
-  ['P-107', 'Petra Schulz', 47, 'F', 'c35', 'Nov 2023', 1, 'sms', '+49 170 5550412', ''],
-  ['P-108', 'Thomas Huber', 59, 'M', 'dmp', 'Sep 2026', 1, 'sms', '+49 162 5550773', ''],
-  ['P-109', 'Hildegard Gruber', 82, 'F', 'c35', 'Oct 2023', 0, '', '', ''],
-  ['P-110', 'Christian Pichler', 38, 'M', 'c35', 'Nov 2023', 1, 'sms', '+49 152 5550905', ''],
-  ['P-111', 'Katrin Moser', 44, 'F', 'c35', 'Dec 2023', 1, 'email', 'k.moser@example.org', ''],
-  ['P-112', 'Wolfgang Schmid', 68, 'M', 'dmp', 'Sep 2026', 1, 'sms', '+49 171 5550340', ''],
-  ['P-113', 'Birgit Steiner', 53, 'F', 'c35', 'Nov 2023', 1, 'sms', '+49 163 5550821', ''],
-  ['P-114', 'Andreas Leitner', 41, 'M', 'c35', 'Oct 2023', 1, 'sms', '+49 157 5550199', ''],
-  ['P-115', 'Markus König', 49, 'M', 'c35', 'Nov 2023', 1, 'sms', '+49 174 000', 'fail'],
-  ['P-116', 'Gertrud Berger', 74, 'F', 'c35', 'Aug 2023', 0, '', '', ''],
-  ['P-117', 'Julia Stadler', 35, 'F', 'c35', 'Dec 2023', 1, 'email', 'j.stadler@example.org', ''],
-  ['P-118', 'Michael Fuchs', 61, 'M', 'dmp', 'Sep 2026', 1, 'sms', '+49 160 5550912', ''],
-  ['P-119', 'Sabrina Schuster', 29, 'F', 'c18', 'never', 1, 'sms', '+49 151 5550734', ''],
-  ['P-120', 'Herbert Zimmermann', 66, 'M', 'dmp', 'Sep 2026', 1, 'sms', '+49 172 5550287', '']
+  ['P-101', 'Sabine Weber', 42, 'F', 'c35', 'Nov 2023', 1, 'sms', '+49 171 5550192', '', 'Mar 2026'],
+  ['P-102', 'Klaus-Dieter Hoffmann', 64, 'M', 'c35', 'Nov 2023', 1, 'sms', '+49 160 5550148', '', 'Oct 2026'],
+  ['P-103', 'Anneliese Bauer', 78, 'F', 'c35', 'Sep 2023', 0, '', '', '', 'Aug 2025'],
+  ['P-104', 'Stefan Lindner', 39, 'M', 'c35', 'Dec 2023', 1, 'email', 's.lindner@example.org', '', 'Dec 2023'],
+  ['P-105', 'Monika Maier', 55, 'F', 'c35', 'Nov 2023', 1, 'sms', '+49 172 5550884', 'conflict', 'Nov 2026'],
+  ['P-106', 'Jürgen Wagner', 51, 'M', 'c35', 'Oct 2023', 1, 'sms', '+49 176 5550319', 'removed:booked', 'Sep 2026'],
+  ['P-107', 'Petra Schulz', 47, 'F', 'c35', 'Nov 2023', 1, 'sms', '+49 170 5550412', '', 'Feb 2025'],
+  ['P-108', 'Thomas Huber', 59, 'M', 'c35', 'Oct 2023', 1, 'sms', '+49 162 5550773', '', 'Nov 2026'],
+  ['P-109', 'Hildegard Gruber', 82, 'F', 'c35', 'Oct 2023', 0, '', '', '', 'Jul 2026'],
+  ['P-110', 'Christian Pichler', 38, 'M', 'c35', 'Nov 2023', 1, 'sms', '+49 152 5550905', '', 'Nov 2023'],
+  ['P-111', 'Katrin Moser', 44, 'F', 'c35', 'Dec 2023', 1, 'email', 'k.moser@example.org', '', 'Jun 2026'],
+  ['P-112', 'Wolfgang Schmid', 68, 'M', 'c35', 'Dec 2023', 1, 'sms', '+49 171 5550340', '', 'Oct 2026'],
+  ['P-113', 'Birgit Steiner', 53, 'F', 'c35', 'Nov 2023', 1, 'sms', '+49 163 5550821', '', 'May 2025'],
+  ['P-114', 'Andreas Leitner', 41, 'M', 'c35', 'Oct 2023', 1, 'sms', '+49 157 5550199', '', 'Oct 2023'],
+  ['P-115', 'Markus König', 49, 'M', 'c35', 'Nov 2023', 1, 'sms', '+49 174 000', 'fail', 'Jan 2025'],
+  ['P-116', 'Gertrud Berger', 74, 'F', 'c35', 'Aug 2023', 0, '', '', '', 'Mar 2026'],
+  ['P-117', 'Julia Stadler', 35, 'F', 'c35', 'Dec 2023', 1, 'email', 'j.stadler@example.org', '', 'Apr 2026'],
+  ['P-118', 'Michael Fuchs', 61, 'M', 'c35', 'Nov 2023', 1, 'sms', '+49 160 5550912', '', 'Dec 2026'],
+  ['P-119', 'Sabrina Schuster', 29, 'F', 'c18', 'never', 1, 'sms', '+49 151 5550734', '', 'Jun 2024'],
+  ['P-120', 'Herbert Zimmermann', 66, 'M', 'c35', 'Sep 2023', 1, 'sms', '+49 172 5550287', '', 'Nov 2026']
 ];
 const EXTRA = [
-  ['P-121', 'Ursula Kaiser', 71, 'F', 'c35', 'Oct 2023', 1, 'sms', '+49 171 5550466', ''],
-  ['P-122', 'Florian Brandl', 33, 'M', 'c18', 'never', 1, 'sms', '+49 152 5550127', ''],
-  ['P-123', 'Renate Obermaier', 69, 'F', 'dmp', 'Sep 2026', 0, '', '', ''],
-  ['P-124', 'Matthias Wimmer', 46, 'M', 'c35', 'Nov 2023', 1, 'sms', '+49 160 5550583', ''],
-  ['P-125', 'Elisabeth Rieger', 58, 'F', 'c35', 'Dec 2023', 1, 'email', 'e.rieger@example.org', ''],
-  ['P-126', 'Georg Lechner', 73, 'M', 'dmp', 'Sep 2026', 1, 'sms', '+49 175 5550302', ''],
-  ['P-127', 'Theresa Hofbauer', 31, 'F', 'c18', 'never', 1, 'sms', '+49 176 5550940', ''],
-  ['P-128', 'Bernhard Maurer', 62, 'M', 'c35', 'Oct 2023', 1, 'sms', '+49 151 5550675', ''],
-  ['P-129', 'Andrea Seidl', 50, 'F', 'c35', 'Nov 2023', 1, 'sms', '+49 170 5550851', 'removed:moved'],
-  ['P-130', 'Josef Huber', 77, 'M', 'dmp', 'Sep 2026', 1, 'sms', '+49 162 5550218', '']
+  ['P-121', 'Ursula Kaiser', 71, 'F', 'c35', 'Oct 2023', 1, 'sms', '+49 171 5550466', '', 'Sep 2026'],
+  ['P-122', 'Florian Brandl', 33, 'M', 'c18', 'never', 1, 'sms', '+49 152 5550127', '', 'Feb 2024'],
+  ['P-123', 'Renate Obermaier', 69, 'F', 'c35', 'Oct 2023', 0, '', '', '', 'Nov 2026'],
+  ['P-124', 'Matthias Wimmer', 46, 'M', 'c35', 'Nov 2023', 1, 'sms', '+49 160 5550583', '', 'Apr 2025'],
+  ['P-125', 'Elisabeth Rieger', 58, 'F', 'c35', 'Dec 2023', 1, 'email', 'e.rieger@example.org', '', 'Aug 2026'],
+  ['P-126', 'Georg Lechner', 73, 'M', 'c35', 'Nov 2023', 1, 'sms', '+49 175 5550302', '', 'Dec 2026'],
+  ['P-127', 'Theresa Hofbauer', 31, 'F', 'c18', 'never', 1, 'sms', '+49 176 5550940', '', 'Jan 2025'],
+  ['P-128', 'Bernhard Maurer', 62, 'M', 'c35', 'Oct 2023', 1, 'sms', '+49 151 5550675', '', 'Oct 2023'],
+  ['P-129', 'Andrea Seidl', 50, 'F', 'c35', 'Nov 2023', 1, 'sms', '+49 170 5550851', 'removed:moved', 'Nov 2023'],
+  ['P-130', 'Josef Huber', 77, 'M', 'c35', 'Sep 2023', 1, 'sms', '+49 162 5550218', '', 'Oct 2026']
 ];
 const GLYPHS = {
   signal: '<svg width="17" height="11" viewBox="0 0 17 11" aria-hidden="true"><rect x="0" y="7" width="3" height="4" rx="1" fill="currentColor"/><rect x="4.5" y="5" width="3" height="6" rx="1" fill="currentColor"/><rect x="9" y="2.5" width="3" height="8.5" rx="1" fill="currentColor"/><rect x="13.5" y="0" width="3" height="11" rx="1" fill="currentColor"/></svg>',
@@ -1170,10 +1178,10 @@ const ageStyle = ts => ts ? `--age:-${Math.round(Math.max(0, now() - ts))}ms` : 
 const spin = extra => `<span class="spin" aria-hidden="true" style="animation-delay:-${Math.round(now() % 700)}ms${extra ? ';' + extra : ''}"></span>`;
 
 function makePatient(r) {
-  const [id, name, age, sex, type, last, consent, channel, contact, flag] = r;
+  const [id, name, age, sex, type, last, consent, channel, contact, flag, visit] = r;
   const removed = flag.indexOf('removed:') === 0 ? { reason: flag.slice(8), note: '', initial: true } : null;
   return {
-    id, name, age, sex, type, last, consent: !!consent,
+    id, name, age, sex, type, last, visit, rare: monthsSince(visit) >= 12, consent: !!consent,
     channel: consent ? channel : null, contact: consent ? contact : null,
     conflict: flag === 'conflict' ? CONFLICT_DATE : null,
     failsFirst: flag === 'fail', fixed: false,
@@ -1224,7 +1232,7 @@ function matchFilter(p) {
     default: return st === S.filter;
   }
 }
-function matchType(p) { return S.rtype === 'all' || p.type === S.rtype; }
+function matchType(p) { return S.rtype === 'all' || (S.rtype === 'rare' ? p.rare : p.type === S.rtype); }
 function matchQ(p) {
   const q = norm(S.q.trim());
   if (!q) return true;
@@ -1642,7 +1650,7 @@ function initListHead() {
         <option value="all">${esc(t.typeAll)}</option>
         <option value="c35">${esc(t.rt.c35)}</option>
         <option value="c18">${esc(t.rt.c18)}</option>
-        <option value="dmp">${esc(t.rt.dmp)}</option>
+        <option value="rare">${esc(t.rt.rare)}</option>
       </select>${icon('chevron-down')}</label>
   </div>
   <div class="segbar" id="seg" role="img">${SEG_KEYS.map(k => `<i class="sg sg-${k}" data-k="${k}" hidden></i>`).join('')}</div>`;
@@ -1750,7 +1758,7 @@ function rowHTML(p, first) {
   else chk = `<span class="chk bad">${icon(p.send === 'phone' ? 'phone' : 'alert', 'ic-18')}</span>`;
 
   const pat = `<div class="c c-pat"><span class="av av-${avIdx(p.id)}" aria-hidden="true">${esc(initials(p.name))}</span><span class="pat"><span class="nm">${esc(p.name)}</span><span class="meta"><span class="id">${esc(p.id)}</span> · ${esc(p.age)} · ${esc(p.sex === 'F' ? t.sexF : t.sexM)}</span></span></div>`;
-  const rec = `<div class="c c-rec"><span class="rt">${esc(t.rtShort[p.type])}</span><span class="meta">${esc(t.iv[p.type])} · ${esc(t.last(p.last === 'never' ? t.never : p.last))}</span></div>`;
+  const rec = `<div class="c c-rec"><span class="rt">${esc(t.rtShort[p.type])}${p.rare ? ` <span class="rv" title="${esc(t.rareTip)}">${esc(t.rareTag)}</span>` : ''}</span><span class="meta">${esc(t.lastCu(p.last))}</span><span class="meta">${esc(t.lastVisit(p.visit))}</span></div>`;
   const con = !p.consent
     ? `<div class="c c-con lockd">${icon('lock')}<span>${esc(t.noConsent)}</span></div>`
     : `<div class="c c-con">${icon(p.channel === 'sms' ? 'sms' : 'mail')}<span class="num${p.send === 'failed' || p.send === 'phone' ? ' bad' : ''}"><span class="sr-only">${esc(p.channel === 'sms' ? t.sms : t.email)}: </span>${contactHTML(p)}</span></div>`;
